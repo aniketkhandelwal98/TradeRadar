@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradeRadar — Global Trade Intelligence</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ==========================================
+   1. CORPORATE THEME: NAVY, SLATE & WHITE
+   ========================================== */
+:root{
+  --bg: #f8fafc;        
+  --bg2: #ffffff;       
+  --bg3: #f1f5f9;       
+  
+  --text: #0f172a;      
+  --text2: #334155;     
+  --text3: #64748b;     
+  
+  --border: #e2e8f0;    
+  --border2: #cbd5e1; 
+  --border3: #94a3b8; 
+  
+  --topbar-bg: #0f172a;   
+  --topbar-text: #ffffff; 
+  
+  --accent: #1e40af;    
+  --accent2: #1e3a8a;   
+  
+  /* Status Colors */
+  --green: #059669; --greenbg: #d1fae5;
+  --amber: #d97706; --amberbg: #fef3c7;
+  --red: #dc2626;   --redbg: #fee2e2;
+  --teal: #0d9488;  --tealbg: #ccfbf1;
+  
+  --r: 6px; --r2: 10px; 
+}
+
+/* ==========================================
+   2. GLOBAL TYPOGRAPHY
+   ========================================== */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size:14px;
+  line-height:1.6;
+  min-height:100vh;
+  -webkit-font-smoothing: antialiased;
+}
+button, input{font-family: inherit;}
+
+/* DATA TYPOGRAPHY UTILITIES */
+.data-font, .sc-val, .fi-time, .tg, .imp, .tr-date, .dl-date, .heat-n, .cx-hdr span:last-child, .tr-vl {
+  font-family: 'Fira Code', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-label, .fl, .ph, .cs-ttl, .tg, .imp {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================
+   3. LAYOUT COMPONENTS
+   ========================================== */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px;background:var(--topbar-bg);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--topbar-text); letter-spacing:-0.02em;}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:#ffffff;}
+.live-badge{font-size:10px;padding:3px 8px;border-radius:20px;background:#ffffff15;color:#ffffff;border:1px solid #ffffff30;display:inline-flex;align-items:center;gap:5px; font-weight:600;}
+.live-badge::before{content:'';width:5px;height:5px;background:#10b981;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.tr-date{font-size:11px;color:#94a3b8; font-weight:500;}
+
+.user-badge { font-size: 13px; color: #cbd5e1; font-weight: 500; display:flex; gap:10px; align-items:center;}
+.user-badge strong { color: #fff; }
+
+.navtabs{display:flex;padding:0 24px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.navtab{padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s}
+.navtab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.navtab:hover:not(.active){color:var(--text)}
+
+.main{padding:24px;max-width:1300px;margin:0 auto}
+.sec{display:none}
+.sec.active{display:block}
+
+/* Filters & Feed Layout */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.fl{font-size:10px;color:var(--text3);font-weight:700;margin-right:4px;}
+.chip{padding:6px 14px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
+.chip:hover{color:var(--text);border-color:var(--border3); background:var(--bg3);}
+.chip.active{background:#1e40af10;border-color:#1e40af40;color:var(--accent); font-weight:600;}
+.chip.active.g{background:var(--greenbg);border-color:#05966950;color:var(--green)}
+.chip.active.a{background:var(--amberbg);border-color:#d9770650;color:var(--amber)}
+.chip.active.r{background:var(--redbg);border-color:#dc262650;color:var(--red)}
+
+.srch{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:7px 14px;color:var(--text);font-size:13px;width:240px;outline:none;transition:border-color .15s; font-family:'Inter', sans-serif;}
+.srch:focus{border-color:var(--accent); box-shadow: 0 0 0 3px #1e40af15;}
+
+.feed-layout{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+.feed{display:flex;flex-direction:column;gap:12px}
+.fi{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px;border-left:4px solid transparent; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);}
+.fi.fta{border-left-color:var(--green)}
+.fi.tariff{border-left-color:var(--amber)}
+.fi.customs{border-left-color:var(--accent)}
+.fi.alerts{border-left-color:var(--red)}
+.fi.general{border-left-color:var(--border3)}
+.fi.port{border-left-color:var(--teal)}
+
+.fi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.fi-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tg{font-size:10px;padding:3px 8px;border-radius:4px;font-weight:700;}
+.tg.fta{background:var(--greenbg);color:var(--green);border:1px solid #05966930}
+.tg.tariff{background:var(--amberbg);color:var(--amber);border:1px solid #d9770630}
+.tg.customs{background:#1e40af10;color:var(--accent);border:1px solid #1e40af30}
+.tg.alerts{background:var(--redbg);color:var(--red);border:1px solid #dc262630}
+.tg.general{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+.tg.port{background:var(--tealbg);color:var(--teal);border:1px solid #0d948830}
+.tg.reg{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+
+.fi-time{font-size:11px;color:var(--text3); font-weight:500;}
+.fi-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.3; letter-spacing:-0.01em;}
+.fi-desc{font-size:14px;color:var(--text2);line-height:1.6}
+.fi-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px; padding-top:14px; border-top:1px solid var(--border);}
+.imp{font-size:10px;padding:3px 8px;border-radius:4px; font-weight:700;}
+.imp.high{background:var(--redbg);color:var(--red);border:1px solid #dc262630}
+.imp.medium{background:var(--amberbg);color:var(--amber);border:1px solid #d9770630}
+.imp.low{background:var(--greenbg);color:var(--green);border:1px solid #05966930}
+.fi-ctry{font-size:12px;color:var(--text3); font-weight:500;}
+
+/* Side Panels */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-bottom:16px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);}
+.ph{padding:12px 16px;border-bottom:1px solid var(--border);font-size:11px;color:var(--text3);font-weight:700;background:var(--bg3)}
+.pb{padding:16px}
+.heat-r{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.heat-lbl{font-size:12px;font-weight:600;color:var(--text2);width:85px;flex-shrink:0}
+.heat-trk{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.heat-bar{height:100%;border-radius:3px}
+.heat-n{font-size:11px;font-weight:500;color:var(--text3);width:20px;text-align:right}
+.mini-i{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.mini-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.mini-txt{font-size:13px;color:var(--text2);line-height:1.5}
+.mini-txt strong{color:var(--text);font-weight:700}
+.dl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dl-txt{font-size:12px;font-weight:600;color:var(--text2)}
+.dl-date{font-size:11px;font-weight:500;color:var(--text3)}
+
+/* Country Grid */
+.cp-srch{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:10px 16px;color:var(--text);font-size:14px;width:100%;max-width:400px;outline:none;display:block;margin-bottom:20px;transition:border-color .15s; font-family:'Inter', sans-serif;}
+.cp-srch:focus{border-color:var(--accent); box-shadow: 0 0 0 3px #1e40af15;}
+.cp-srch::placeholder{color:var(--text3)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-bottom:24px}
+.ccard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px;cursor:pointer;transition:all .2s;text-align:left;width:100%; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);}
+.ccard:hover,.ccard.sel{border-color:var(--accent);background:#1e40af05; transform:translateY(-2px); box-shadow: 0 4px 6px rgba(15, 23, 42, 0.08);}
+.cflag{font-size:32px;margin-bottom:10px}
+.cname{font-size:15px;font-weight:700;color:var(--text)}
+.creg{font-size:12px;color:var(--text3);margin-top:4px; font-weight:600;}
+.cdet{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:4px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);}
+.cdet-top{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:20px;background:var(--bg3)}
+.cdet-flag{font-size:54px}
+.cdet-name{font-size:24px;font-weight:700;color:var(--text); letter-spacing:-0.01em;}
+.cdet-meta{font-size:13px;color:var(--text3);margin-top:6px; font-weight:600;}
+.cdet-body{padding:24px 28px}
+.cdet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cs{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+.cs-ttl{font-size:11px;color:var(--text3);font-weight:700;margin-bottom:14px}
+.tr-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.tr-row:last-child{border-bottom:none}
+.tr-nm{font-size:13px;font-weight:600;color:var(--text2)}
+.tr-vl{font-size:12px;font-weight:500;color:var(--text)}
+.fta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fta-nm{font-size:13px;font-weight:600;color:var(--text2)}
+.fta-st{font-size:10px;padding:3px 8px;border-radius:4px; font-weight:700;}
+.fta-active{background:var(--greenbg);color:var(--green);border:1px solid #05966930}
+.fta-nego{background:var(--amberbg);color:var(--amber);border:1px solid #d9770630}
+.cx-wrap{margin-top:20px}
+.cx-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:8px}
+.cx-trk{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.cx-fill{height:100%;border-radius:4px;transition:width .8s}
+.abox{margin-top:20px;padding:14px 18px;border-radius:var(--r);font-size:13px;line-height:1.6;display:flex;gap:10px; font-weight:600;}
+.abox.red{background:var(--redbg);color:#b91c1c;border:1px solid #dc262630}
+.abox.amber{background:var(--amberbg);color:#92400e;border:1px solid #d9770630}
+.empty{text-align:center;padding:40px;font-size:14px;color:var(--text3); font-weight:600;}
+
+/* ==========================================
+   4. INCENTIVE FINDER STYLES
+   ========================================== */
+.inc-search-box { margin-bottom: 24px; }
+.inc-search-box input { width: 100%; max-width: 650px; padding: 14px 18px; border: 1px solid var(--border2); border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.inc-search-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #1e40af15; }
+
+.inc-product-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 16px; display:flex; align-items:center; gap:12px;}
+.inc-hsn { background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 13px; letter-spacing: 0.5px;}
+.inc-industry { margin-left: auto; color: var(--text3); font-size: 14px; font-weight: 500; }
+
+.inc-alert { background: #fef2f2; color: #991b1b; border: 1px solid #f87171; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; font-weight: 500;}
+
+.inc-card { border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 16px; background-color: #0f172a; color: #f8fafc; }
+.inc-card h3 { margin: 0; font-size: 17px; display:flex; align-items:center; gap:10px;}
+.inc-badge { float: right; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-family: 'Fira Code', monospace; font-weight: 600; letter-spacing: 0.5px;}
+.inc-badge.green { background: #064e3b; color: #34d399; }
+.inc-badge.blue { background: #1e3a8a; color: #93c5fd; }
+
+.inc-table { width: 100%; font-size: 14px; margin: 16px 0; color: #cbd5e1; border-collapse: collapse; }
+.inc-table td { padding-bottom: 10px; vertical-align: top;}
+.inc-table td:first-child { color: #94a3b8; width: 130px; font-weight: 600; }
+
+.inc-bullets { color: #cbd5e1; font-size: 13.5px; list-style: none; padding: 0; margin: 0 0 20px 0; }
+.inc-bullets li { margin-bottom: 8px; padding-left: 24px; position: relative; line-height: 1.5; }
+.inc-bullets li::before { content: '→'; color: #3b82f6; position: absolute; left: 0; font-weight: bold; }
+
+.inc-link { color: #60a5fa; font-size: 13px; text-decoration: none; font-weight: 600; display:inline-block; }
+.inc-link:hover { text-decoration: underline; color: #93c5fd; }
+
+@media(max-width:800px){.feed-layout{grid-template-columns:1fr}.cdet-grid{grid-template-columns:1fr}.inc-product-title{flex-wrap:wrap;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <span class="logo-dot"></span>
+    TradeRadar
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="tr-date data-font" id="tr-date"></span>
+    <span class="live-badge micro-label">LIVE FEED</span>
+  </div>
+</div>
+
+<div class="navtabs">
+  <button class="navtab active" id="tab-feed">&#9632; Trade Feed</button>
+  <button class="navtab" id="tab-profiles">&#9685; Country Profiles</button>
+  <button class="navtab" id="tab-incentives">&#10022; Incentive Finder</button>
+</div>
+
+<div class="main">
+
+<div class="sec active" id="sec-feed">
+  
+  <div class="filters" id="filters">
+    <span class="fl micro-label">FILTER BY</span>
+    <button class="chip active" data-f="all" onclick="window.setF('all',this)">All Updates</button>
+    <button class="chip" data-f="fta" onclick="window.setF('fta',this)">FTAs</button>
+    <button class="chip" data-f="tariff" onclick="window.setF('tariff',this)">Tariffs</button>
+    <button class="chip" data-f="customs" onclick="window.setF('customs',this)">Customs</button>
+    <button class="chip" data-f="alerts" onclick="window.setF('alerts',this)">Trade Alerts</button>
+    <input class="srch" id="srch" placeholder="Search country, topic, region..." oninput="window.applyQ(this.value)">
+  </div>
+  
+  <div class="feed-layout">
+    <div class="feed" id="feed"></div>
+    <div>
+      <div class="panel">
+        <div class="ph micro-label">Activity by region</div>
+        <div class="pb" id="heat"><div class="empty" style="padding:10px; font-size:12px;">Loading data...</div></div>
+      </div>
+      <div class="panel">
+        <div class="ph micro-label">Impact alerts</div>
+        <div class="pb" id="imp-alerts"><div class="empty" style="padding:10px; font-size:12px;">Loading alerts...</div></div>
+      </div>
+      <div class="panel">
+        <div class="ph micro-label">Upcoming deadlines</div>
+        <div class="pb" id="deadlines"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" id="sec-profiles">
+  <input class="cp-srch" id="cp-srch" placeholder="Search country or region..." oninput="window.filterCP(this.value)">
+  <div class="cgrid" id="cgrid"></div>
+  <div id="cdet"></div>
+</div>
+
+<div class="sec" id="sec-incentives">
+  <div class="inc-search-box">
+    <input type="text" id="inc-search" placeholder="🔍 Enter HSN Code (e.g., 8708), Product, or Industry..." oninput="window.searchIncentives(this.value)">
+  </div>
+  <div id="inc-results">
+    <div class="empty">Type an HSN code, product, or industry to view eligible financial schemes.</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// ==========================================
+// 1. SMART GOOGLE SHEETS CONNECTION & AUTO ROUTER
+// ==========================================
+let FEED = []; 
+const GOOGLE_SHEET_ID = '1qxp4RnX0Q4c76somilUP2BSAhB6evk2yk8UAqhnxMx4'; 
+
+let INCENTIVE_DB = [];
+let INCENTIVE_GUIDE = {};
+
+async function loadLiveTradeData() {
+  try {
+    const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json`;
+    const response = await fetch(url);
+    const text = await response.text();
+    
+    const rawJson = JSON.parse(text.substring(47, text.length - 2));
+    
+    FEED = rawJson.table.rows.map(row => {
+      let titleStr = (row.c[1] && row.c[1].v) ? String(row.c[1].v) : '';
+      let descStr = (row.c[2] && row.c[2].v) ? String(row.c[2].v) : '';
+      
+      // Dynamic AI Router: Automatically scans feed content text for classification
+      let lookText = (titleStr + " " + descStr).toLowerCase();
+      let dynamicType = 'general'; // Default fallback so it only shows in "All Updates"
+      
+      if (lookText.includes('fta') || lookText.includes('pact') || lookText.includes('trade agreement') || lookText.includes('cepa') || lookText.includes('negotiation')) {
+        dynamicType = 'fta';
+      } 
+      else if (lookText.includes('tariff') || lookText.includes('duty') || lookText.includes('duties') || lookText.includes('anti-dumping') || lookText.includes('tax')) {
+        dynamicType = 'tariff';
+      } 
+      else if (lookText.includes('custom') || lookText.includes('regulation') || lookText.includes('compliance') || lookText.includes('cbam') || lookText.includes('dgft') || lookText.includes('cbic')) {
+        dynamicType = 'customs';
+      } 
+      else if (lookText.includes('corridor') || lookText.includes('lane') || lookText.includes('india-uae') || lookText.includes('india-usa') || lookText.includes('india-eu') || lookText.includes('india-singapore') || lookText.includes('india-uk') || lookText.includes('india-gcc') || lookText.includes('bilateral')) {
+        dynamicType = 'alerts'; // Only lane and corridor specific news
+      } 
+      else {
+        // If no keyword layout rules match, look down at Column A input string
+        let rawType = (row.c[0] && row.c[0].v) ? String(row.c[0].v).toLowerCase().trim() : '';
+        if (rawType.includes('fta')) dynamicType = 'fta';
+        else if (rawType.includes('tariff')) dynamicType = 'tariff';
+        else if (rawType.includes('custom')) dynamicType = 'customs';
+        else if (rawType.includes('alert')) dynamicType = 'alerts';
+        else dynamicType = 'general';
+      }
+
+      return {
+        type:      dynamicType, 
+        title:     titleStr,
+        desc:      descStr,
+        countries: (row.c[3] && row.c[3].v) ? String(row.c[3].v) : '',
+        time:      (row.c[4] && row.c[4].v) ? String(row.c[4].v) : '',
+        impact:    (row.c[5] && row.c[5].v) ? String(row.c[5].v).toLowerCase().trim() : 'low',
+        region:    (row.c[6] && row.c[6].v) ? String(row.c[6].v) : '',
+        url:       (row.c[7] && row.c[7].v) ? String(row.c[7].v) : '#'
+      };
+    });
+FEED = FEED.filter(x => x.type !== 'type' && x.title.toLowerCase() !== 'title').reverse();
+    
+    window.renderFeed();
+    window.renderSidePanels(); 
+  } catch (error) {
+    console.error("Failed to connect to Google Sheets:", error);
+    const feedEl = document.getElementById('feed');
+    if (feedEl) feedEl.innerHTML = '<div class="empty" style="color:#dc2626;">Error connecting to database. Make sure link sharing is on.</div>';
+  }
+}
+
+async function loadIncentiveData() {
+  try {
+    const urlDB = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=Scheme%20Database`;
+    const res = await fetch(urlDB);
+    const text = await res.text();
+    const rawJson = JSON.parse(text.substring(47, text.length - 2));
+    
+    INCENTIVE_DB = rawJson.table.rows.map(row => ({
+       hsn: row.c[0] && row.c[0].v ? String(row.c[0].v) : '',
+       product: row.c[1] && row.c[1].v ? String(row.c[1].v) : '',
+       industry: row.c[2] && row.c[2].v ? String(row.c[2].v) : '',
+       chapter: row.c[3] && row.c[3].v ? String(row.c[3].v) : '',
+       rodtep: row.c[4] && row.c[4].v ? String(row.c[4].v) : '',
+       drawback: row.c[6] && row.c[6].v ? String(row.c[6].v) : '',
+       epcg: row.c[7] && row.c[7].v ? String(row.c[7].v) : '',
+       advAuth: row.c[8] && row.c[8].v ? String(row.c[8].v) : ''
+    })).filter(x => x.hsn && !x.hsn.includes('HSN_Code') && !x.hsn.includes('TEXTILES'));
+
+    setStaticGuide();
+  } catch (e) {
+    console.error("Failed to load Incentive Database from Google Sheets:", e);
+    document.getElementById('inc-results').innerHTML = '<div class="empty" style="color:#dc2626; border-color:#f87171;">Failed to connect to Google Sheets. Ensure the sheet is named "Scheme Database" and link sharing is ON.</div>';
+  }
+}
+
+function setStaticGuide() {
+  INCENTIVE_GUIDE = {
+    'RoDTEP': {
+       desc: 'Remission of Duties & Taxes on Exported Products. Refunds embedded state/central/local taxes not covered elsewhere. Issued as transferable e-scrip via ICEGATE.',
+       claim: 'ICEGATE — declare on Shipping Bill at time of export. Cannot claim after export. DGFT portal for rate lookup (Appendix 4R).',
+       bullets: ['Must be declared on the Shipping Bill at time of export — no retrospective claims', 'Valid IEC and ICEGATE registration required', 'Available to DTA exporters; SEZ/EOU/AA holders covered under Appendix 4RE'],
+       link: 'https://www.dgft.gov.in/'
+    },
+    'Duty Drawback (AIR)': {
+       desc: 'Customs & Central Excise duty refund on imported inputs used in exported goods. Two rates: AIR (suffix B, no proof) and Brand Rate (suffix D, actual duty paid).',
+       claim: 'Declare drawback code in Shipping Bill. Refund auto-credited to IEC-linked bank account after EGM filing.',
+       bullets: ['Cannot be combined with Advance Authorisation on the exact same inputs', 'Two schedules: AIR (standard, no proof needed) or Brand Rate (actual duty paid, needs documentation)', 'Claimed directly at the time of filing the Shipping Bill'],
+       link: 'https://www.icegate.gov.in/'
+    },
+    'EPCG Scheme': {
+       desc: 'Authorisation to import capital goods for pre-production, production, or post-production at reduced or ZERO duty.',
+       claim: 'Apply online via DGFT portal (ANF-5A). Chartered Engineer certificate mandatory.',
+       bullets: ['Export obligation = 6x the duty saved, to be fulfilled within a strict 6-year window', 'Applicable to manufacturer-exporters and merchant exporters with supporting manufacturer', 'Highly useful when upgrading machinery for export-oriented production plants'],
+       link: 'https://www.dgft.gov.in/'
+    },
+    'Advance Authorisation': {
+       desc: 'Duty-free import of raw materials/inputs physically incorporated into the export product, per SION norms.',
+       claim: 'Apply via DGFT regional office. SION fixation needed if norms do not exist.',
+       bullets: ['Must be a manufacturer-exporter, or merchant exporter tied closely to a supporting manufacturer', 'Export obligation must be fulfilled within 18 months from the date of authorisation issue', 'Strictly non-combinable with Duty Drawback on the exact same input raw materials'],
+       link: 'https://www.dgft.gov.in/'
+    }
+  };
+}
+
+// ==========================================
+// 2. GLOBAL SYSTEM EVENT DELEGATION
+// ==========================================
+window.showSec = function(id, el) {
+  document.querySelectorAll('.sec').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
+  document.querySelectorAll('.navtab').forEach(t => t.classList.remove('active'));
+  
+  const target = document.getElementById('sec-' + id);
+  if(target) {
+    target.classList.add('active');
+    target.style.display = 'block';
+  }
+  if(el) el.classList.add('active');
+};
+
+document.addEventListener('click', function(event) {
+  const tabs = {
+    'tab-feed': 'feed',
+    'tab-profiles': 'profiles',
+    'tab-incentives': 'incentives'
+  };
+
+  if (tabs[event.target.id]) {
+    window.showSec(tabs[event.target.id], event.target);
+  }
+});
+
+// ==========================================
+// 3. STATIC RESOURCES
+// ==========================================
+const DEADLINES = [
+  { t: 'IEC Annual Updation', d: 'June 30, 2026', c: '#dc2626' },
+  { t: 'Export Obligation Extension', d: 'Aug 31, 2026', c: '#d97706' },
+  { t: 'New FEMA Rules Take Effect', d: 'Oct 1, 2026', c: '#059669' },
+];
+
+const COUNTRIES = {
+  IN: { 
+    flag: '🇮🇳', name: 'India', region: 'South Asia', 
+    exp: [['Engineering goods', '$109B'], ['Petroleum products', '$84B'], ['Electronics & IT', '$35B'], ['Gems & jewellery', '$32B'], ['Pharmaceuticals', '$27B']], 
+    imp: [['Crude oil', '$135B'], ['Electronic components', '$75B'], ['Gold', '$42B'], ['Machinery', '$40B'], ['Coal & Coke', '$30B']], 
+    ftas: [['SAFTA', 'active'], ['India–UAE CEPA', 'active'], ['India–Australia ECTA', 'active'], ['India–EFTA TEPA', 'active'], ['India–UK FTA', 'active'], ['India–GCC FTA', 'nego']], 
+    cx: 74, 
+    alert: { t: 'EU CBAM regulations affecting steel and aluminium exports. Strict carbon intensity declarations required.', c: 'red' }, 
+    warn: null 
+  },
+  
+  CN: { 
+    flag: '🇨🇳', name: 'China', region: 'East Asia', 
+    exp: [['Electronics & machinery', '$950B'], ['Electric Vehicles (EVs)', '$110B'], ['Textiles', '$280B'], ['Plastics', '$125B'], ['Steel products', '$80B']], 
+    imp: [['Semiconductors', '$390B'], ['Crude oil', '$330B'], ['Iron ore', '$115B'], ['Soybeans', '$60B'], ['Auto parts', '$40B']], 
+    ftas: [['RCEP', 'active'], ['China–ASEAN', 'active'], ['China–Australia FTA', 'active'], ['China–GCC FTA', 'nego']], 
+    cx: 70, 
+    alert: { t: 'US Entity List expansion ongoing. Severe licence scrutiny on all advanced tech and semiconductor exports.', c: 'red' }, 
+    warn: { t: 'EU definitive anti-dumping duties on EVs (up to 35%) actively enforced.', c: 'amber' } 
+  },
+  
+  US: { 
+    flag: '🇺🇸', name: 'United States', region: 'North America', 
+    exp: [['Petroleum & LNG', '$230B'], ['Machinery', '$210B'], ['Aircraft & Parts', '$120B'], ['Vehicles', '$60B'], ['Pharmaceuticals', '$55B']], 
+    imp: [['Consumer electronics', '$390B'], ['Vehicles', '$290B'], ['Machinery', '$260B'], ['Pharmaceuticals', '$150B'], ['Crude oil', '$135B']], 
+    ftas: [['USMCA', 'active'], ['US–Korea FTA', 'active'], ['US–Japan FTA', 'active'], ['Indo-Pacific IPEF', 'nego']], 
+    cx: 58, 
+    alert: { t: 'Section 232 and Section 301 tariffs strictly enforced on Chinese origins and downstream metal products.', c: 'amber' }, 
+    warn: null 
+  },
+  
+  DE: { 
+    flag: '🇩🇪', name: 'Germany', region: 'Europe', 
+    exp: [['Vehicles & parts', '$270B'], ['Machinery', '$190B'], ['Pharmaceuticals', '$105B'], ['Electronics', '$70B'], ['Chemicals', '$60B']], 
+    imp: [['Vehicles', '$90B'], ['Petroleum & Gas', '$80B'], ['Electronics', '$75B'], ['Medical equipment', '$45B'], ['Agricultural goods', '$40B']], 
+    ftas: [['EU Single Market', 'active'], ['EU–Japan EPA', 'active'], ['EU–Canada CETA', 'active'], ['EU–UK TCA', 'active'], ['EU–Mercosur', 'nego']], 
+    cx: 36, 
+    alert: null, 
+    warn: { t: 'Supply chain bottlenecks at major northern ports causing minor 2-3 day transit delays.', c: 'amber' } 
+  },
+
+  AE: { 
+    flag: '🇦🇪', name: 'United Arab Emirates', region: 'Middle East', 
+    exp: [['Crude oil', '$110B'], ['Refined petroleum', '$50B'], ['Gold', '$35B'], ['Re-exports (Electronics)', '$30B'], ['Natural gas', '$25B']], 
+    imp: [['Gold', '$45B'], ['Broadcasting equipment', '$22B'], ['Vehicles', '$18B'], ['Jewelry', '$15B'], ['Refined petroleum', '$12B']], 
+    ftas: [['GCC Customs Union', 'active'], ['UAE–India CEPA', 'active'], ['UAE–Turkey CEPA', 'active'], ['UAE–Indonesia CEPA', 'active'], ['UAE–South Korea CEPA', 'active']], 
+    cx: 22, 
+    alert: null, 
+    warn: { t: 'Red Sea routing disruptions impacting inbound vessel schedules from Europe.', c: 'amber' } 
+  },
+
+  GB: { 
+    flag: '🇬🇧', name: 'United Kingdom', region: 'Europe', 
+    exp: [['Machinery', '$75B'], ['Vehicles', '$45B'], ['Gold & Precious Metals', '$40B'], ['Pharmaceuticals', '$30B'], ['Crude oil', '$25B']], 
+    imp: [['Precious metals', '$85B'], ['Machinery', '$70B'], ['Vehicles', '$60B'], ['Electronic equipment', '$55B'], ['Mineral fuels', '$50B']], 
+    ftas: [['UK–EU TCA', 'active'], ['CPTPP', 'active'], ['UK–Australia FTA', 'active'], ['UK–Japan CEPA', 'active'], ['UK–India FTA', 'nego']], 
+    cx: 48, 
+    alert: { t: 'New Border Target Operating Model (BTOM) customs checks fully active for EU imports.', c: 'amber' }, 
+    warn: null 
+  }
+};
+
+// ==========================================
+// 4. INCENTIVE FINDER LOGIC (OPTION 1)
+// ==========================================
+window.searchIncentives = function(query) {
+  const container = document.getElementById('inc-results');
+  if (!query || query.trim() === '') {
+    container.innerHTML = '<div class="empty">Type an HSN code, product, or industry to view eligible financial schemes.</div>';
+    return;
+  }
+  
+  const term = query.toLowerCase();
+  const matches = INCENTIVE_DB.filter(x => 
+    String(x.hsn).toLowerCase().includes(term) ||
+    String(x.product).toLowerCase().includes(term) ||
+    String(x.industry).toLowerCase().includes(term)
+  );
+  
+  if (matches.length === 0) {
+    container.innerHTML = '<div class="empty">No matching schemes found for this query in the database.</div>';
+    return;
+  }
+  
+  renderOption1Card(matches[0]);
+}
+
+function renderOption1Card(item) {
+  let html = `
+    <div class="inc-product-title">
+      ${item.product} 
+      <span class="inc-hsn">HSN ${item.hsn}</span> 
+      <span class="inc-industry">Chapter ${item.chapter} · ${item.industry}</span>
+    </div>`;
+  
+  let warnings = [];
+  
+  const hasDrawback = item.drawback && item.drawback.toLowerCase() !== 'no' && item.drawback !== 'nan' && item.drawback.trim() !== '';
+  const hasAdvAuth = item.advAuth && item.advAuth.toLowerCase() === 'yes';
+  
+  if (hasDrawback && hasAdvAuth) {
+    warnings.push('You are eligible for both <strong>Duty Drawback</strong> and <strong>Advance Authorisation</strong>, but these <strong>cannot be claimed together</strong> on the exact same imported inputs.');
+  }
+
+  if (warnings.length > 0) {
+    html += `<div class="inc-alert">💡 <strong>Combinability Alert:</strong> ${warnings.join('<br>')} Review matrix combinability rules before quoting buyers.</div>`;
+  }
+
+  if (item.rodtep && item.rodtep.toLowerCase() !== 'no' && item.rodtep !== 'nan' && item.rodtep.trim() !== '') {
+    html += buildSchemeCard('RoDTEP', '💰', `${item.rodtep} of FOB`, 'green');
+  }
+  if (hasDrawback) {
+    html += buildSchemeCard('Duty Drawback (AIR)', '📦', item.drawback, 'blue');
+  }
+  if (item.epcg && item.epcg.toLowerCase() === 'yes') {
+    html += buildSchemeCard('EPCG Scheme', '🏭', 'Zero / concessional duty on capital goods', 'blue');
+  }
+  if (hasAdvAuth) {
+    html += buildSchemeCard('Advance Authorisation', '📄', 'Duty-free import of inputs', 'blue');
+  }
+
+  document.getElementById('inc-results').innerHTML = html;
+}
+
+function buildSchemeCard(schemeName, icon, rateStr, colorClass) {
+  const guide = INCENTIVE_GUIDE[schemeName] || { 
+    desc: 'Information pending review.', 
+    claim: 'Information pending review.', 
+    bullets: ['Subject to regulatory verification'], 
+    link: '#' 
+  };
+  
+  const bulletHTML = guide.bullets.map(b => `<li>${b}</li>`).join('');
+  
+  return `
+  <div class="inc-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3>${icon} ${schemeName}</h3>
+      <span class="inc-badge ${colorClass}">${rateStr}</span>
+    </div>
+    <table class="inc-table">
+      <tr><td>Full name</td><td>${guide.desc}</td></tr>
+      <tr><td>Mechanism</td><td>${guide.claim}</td></tr>
+    </table>
+    <ul class="inc-bullets">
+      ${bulletHTML}
+    </ul>
+    <a href="${guide.link}" target="_blank" class="inc-link">Verify on official portal ↗</a>
+  </div>
+  `;
+}
+
+// ==========================================
+// 5. EXISTING APP RENDERING ENGINE
+// ==========================================
+function safeRenderDashboard() {
+  const dateEl = document.getElementById('tr-date');
+  if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+
+  const deadlinesEl = document.getElementById('deadlines');
+  if (deadlinesEl) deadlinesEl.innerHTML = DEADLINES.map(d => `<div class="dl-row"><span class="dl-txt">${d.t}</span><span class="dl-date data-font" style="color:${d.c}">${d.d}</span></div>`).join('');
+
+  window.renderFeed();
+  window.renderCGrid();
+}
+
+window.renderSidePanels = function() {
+  const regCount = {};
+  FEED.forEach(x => {
+    if(x.region && x.region.trim() !== '' && x.region.trim() !== '#') {
+      regCount[x.region.trim()] = (regCount[x.region.trim()] || 0) + 1;
+    }
+  });
+  
+  const colors = ['#1e40af', '#059669', '#d97706', '#0d9488', '#db2777', '#dc2626'];
+  const dynamicRegions = Object.keys(regCount)
+    .map(r => ({ r, n: regCount[r] }))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 6)
+    .map((r, i) => ({ ...r, c: colors[i % colors.length] }));
+
+  const mx = dynamicRegions.length ? Math.max(...dynamicRegions.map(r => r.n)) : 1;
+  const heatEl = document.getElementById('heat');
+  if (heatEl) {
+    heatEl.innerHTML = dynamicRegions.length 
+      ? dynamicRegions.map(r => `<div class="heat-r"><span class="heat-lbl">${r.r}</span><div class="heat-trk"><div class="heat-bar" style="width:${Math.round(r.n / mx * 100)}%;background:${r.c}"></div></div><span class="heat-n data-font">${r.n}</span></div>`).join('') 
+      : '<div class="empty" style="padding:10px; font-size:12px;">No regional activity.</div>';
+  }
+
+  const liveAlerts = FEED.filter(x => x.type === 'alerts' || x.impact === 'high').slice(0, 5);
+  const impAlertsEl = document.getElementById('imp-alerts');
+  if (impAlertsEl) {
+    impAlertsEl.innerHTML = liveAlerts.length 
+      ? liveAlerts.map(a => {
+          let c = a.impact === 'high' ? '#dc2626' : a.impact === 'medium' ? '#d97706' : '#059669';
+          let regionLabel = a.region && a.region !== '#' ? `[${a.region}] ` : '';
+          return `<div class="mini-i"><span class="mini-dot" style="background:${c}"></span><span class="mini-txt"><strong style="color:var(--text);">${regionLabel}</strong>${a.title}</span></div>`;
+        }).join('') 
+      : '<div class="empty" style="padding:10px; font-size:12px;">No active regional alerts.</div>';
+  }
+}
+
+let curF = 'all', curQ = '';
+window.renderFeed = function() {
+  const el = document.getElementById('feed');
+  if (!el) return;
+  
+  if (!FEED || !FEED.length) { 
+    el.innerHTML = '<div class="empty">Waiting for live data...</div>'; 
+    return; 
+  }
+  
+  const vis = FEED.filter(x => {
+    const itemType = x.type ? String(x.type).toLowerCase().trim() : '';
+    const searchMatch = !curQ || 
+                        x.title.toLowerCase().includes(curQ) || 
+                        x.countries.toLowerCase().includes(curQ) || 
+                        x.desc.toLowerCase().includes(curQ) || 
+                        x.region.toLowerCase().includes(curQ);
+                        
+    return (curF === 'all' || itemType === curF) && searchMatch;
+  });
+
+  if (!vis.length) { el.innerHTML = '<div class="empty">No results match this filter.</div>'; return; }
+  
+  el.innerHTML = vis.map(x => `<div class="fi ${x.type}">
+    <div class="fi-top">
+      <div class="fi-tags"><span class="tg ${x.type} micro-label">${x.type.replace('_',' ').toUpperCase()}</span><span class="tg reg micro-label">${x.region}</span></div>
+      <span class="fi-time data-font">${x.time}</span>
+    </div>
+    <div class="fi-title">${x.title}</div>
+    <div class="fi-desc">${x.desc}</div>
+    <div class="fi-foot">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="imp ${x.impact} micro-label">IMPACT: ${x.impact.toUpperCase()}</span>
+        <span class="fi-ctry">${x.countries}</span>
+      </div>
+      ${x.url && x.url !== '#' ? `<a href="${x.url}" target="_blank" style="font-size:12px; color:var(--accent); text-decoration:none; font-weight:700;">Read Source ↗</a>` : ''}
+    </div>
+  </div>`).join('');
+}
+
+window.setF = function(f, el) {
+  curF = f;
+  document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('active', 'g', 'a', 'r', 'p'));
+  el.classList.add('active');
+  if (f === 'fta') el.classList.add('g');
+  if (f === 'tariff') el.classList.add('a');
+  if (f === 'alerts') el.classList.add('r');
+  window.renderFeed();
+}
+
+window.applyQ = function(q) { curQ = q.toLowerCase(); window.renderFeed(); }
+
+const ckeys = Object.keys(COUNTRIES);
+window.renderCGrid = function(q = '') {
+  const el = document.getElementById('cgrid');
+  if (!el) return;
+  const fl = ckeys.filter(k => COUNTRIES[k].name.toLowerCase().includes(q.toLowerCase()) || COUNTRIES[k].region.toLowerCase().includes(q.toLowerCase()));
+  if (!fl.length) { el.innerHTML = '<div class="empty">No countries match.</div>'; return; }
+  el.innerHTML = fl.map(k => `<button class="ccard" id="cc-${k}" onclick="window.selC('${k}')"><div class="cflag">${COUNTRIES[k].flag}</div><div class="cname">${COUNTRIES[k].name}</div><div class="creg">${COUNTRIES[k].region}</div></button>`).join('');
+}
+
+window.filterCP = function(q) { window.renderCGrid(q); const det = document.getElementById('cdet'); if (det) det.innerHTML = ''; }
+window.cxColor = function(v) { return v >= 75 ? '#dc2626' : v >= 50 ? '#d97706' : '#059669'; }
+
+window.selC = function(k) {
+  document.querySelectorAll('.ccard').forEach(c => c.classList.remove('sel'));
+  const cc = document.getElementById('cc-' + k); if (cc) cc.classList.add('sel');
+  const c = COUNTRIES[k];
+  const detEl = document.getElementById('cdet');
+  if (!detEl) return;
+  detEl.innerHTML = `<div class="cdet">
+    <div class="cdet-top">
+      <span class="cdet-flag">${c.flag}</span>
+      <div>
+        <div class="cdet-name">${c.name}</div>
+        <div class="cdet-meta">${c.region} &nbsp;|&nbsp; <span class="data-font">${c.ftas.filter(f => f[1] === 'active').length}</span> active FTAs &nbsp;|&nbsp; Customs complexity: <span class="data-font">${c.cx}</span>/100</div>
+      </div>
+    </div>
+    <div class="cdet-body">
+      <div class="cdet-grid">
+        <div class="cs">
+          <div class="cs-ttl micro-label">Top Exports</div>
+          ${c.exp.map(e => `<div class="tr-row"><span class="tr-nm">${e[0]}</span><span class="tr-vl data-font">${e[1]}</span></div>`).join('')}
+        </div>
+        <div class="cs">
+          <div class="cs-ttl micro-label">Top Imports</div>
+          ${c.imp.map(i => `<div class="tr-row"><span class="tr-nm">${i[0]}</span><span class="tr-vl data-font">${i[1]}</span></div>`).join('')}
+        </div>
+        <div class="cs">
+          <div class="cs-ttl micro-label">FTAs &amp; Trade Pacts</div>
+          ${c.ftas.map(f => `<div class="fta-row"><span class="fta-nm">${f[0]}</span><span class="fta-st ${f[1] === 'active' ? 'fta-active' : 'fta-nego'} micro-label">${f[1] === 'active' ? 'IN FORCE' : 'NEGOTIATING'}</span></div>`).join('')}
+          <div class="cx-wrap">
+            <div class="cx-hdr micro-label"><span>Customs complexity</span><span class="data-font" style="color:${window.cxColor(c.cx)}">${c.cx}/100</span></div>
+            <div class="cx-trk"><div class="cx-fill" style="width:${c.cx}%;background:${window.cxColor(c.cx)}"></div></div>
+          </div>
+        </div>
+      </div>
+      ${c.alert ? `<div class="abox ${c.alert.c}">&#9888; ${c.alert.t}</div>` : ''}
+      ${c.warn ? `<div class="abox ${c.warn.c}">&#9670; ${c.warn.t}</div>` : ''}
+    </div>
+  </div>`;
+  setTimeout(() => {
+    const dEl = document.getElementById('cdet');
+    if (dEl) dEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 80);
+}
+
+function loopTryInit() {
+  if (document.getElementById('feed')) {
+    safeRenderDashboard();
+    loadLiveTradeData();
+    loadIncentiveData();
+  } else {
+    setTimeout(loopTryInit, 50);
+  }
+}
+loopTryInit();
+</script>
+</body>
+</html>
