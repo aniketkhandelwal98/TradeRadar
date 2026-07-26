@@ -79,6 +79,9 @@ button, input, select{font-family: inherit;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
 .tr-date{font-size:11px;color:#94a3b8; font-weight:500;}
 
+.user-badge { font-size: 13px; color: #cbd5e1; font-weight: 500; display:flex; gap:10px; align-items:center;}
+.user-badge strong { color: #fff; }
+
 .navtabs{display:flex;padding:0 24px;background:var(--bg2);border-bottom:1px solid var(--border)}
 .navtab{padding:10px 18px;font-size:13px;font-weight:600;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:color .15s,border-color .15s}
 .navtab.active{color:var(--accent);border-bottom-color:var(--accent)}
@@ -94,6 +97,9 @@ button, input, select{font-family: inherit;}
 .chip{padding:6px 14px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);color:var(--text2);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s}
 .chip:hover{color:var(--text);border-color:var(--border3); background:var(--bg3);}
 .chip.active{background:#1e40af10;border-color:#1e40af40;color:var(--accent); font-weight:600;}
+.chip.active.g{background:var(--greenbg);border-color:#05966950;color:var(--green)}
+.chip.active.a{background:var(--amberbg);border-color:#d9770650;color:var(--amber)}
+.chip.active.r{background:var(--redbg);border-color:#dc262650;color:var(--red)}
 
 .srch{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:7px 14px;color:var(--text);font-size:13px;width:240px;outline:none;transition:border-color .15s; font-family:'Inter', sans-serif;}
 .srch:focus{border-color:var(--accent); box-shadow: 0 0 0 3px #1e40af15;}
@@ -106,6 +112,7 @@ button, input, select{font-family: inherit;}
 .fi.customs{border-left-color:var(--accent)}
 .fi.alerts{border-left-color:var(--red)}
 .fi.general{border-left-color:var(--border3)}
+.fi.port{border-left-color:var(--teal)}
 
 .fi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .fi-tags{display:flex;gap:6px;flex-wrap:wrap}
@@ -114,6 +121,8 @@ button, input, select{font-family: inherit;}
 .tg.tariff{background:var(--amberbg);color:var(--amber);border:1px solid #d9770630}
 .tg.customs{background:#1e40af10;color:var(--accent);border:1px solid #1e40af30}
 .tg.alerts{background:var(--redbg);color:var(--red);border:1px solid #dc262630}
+.tg.general{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+.tg.port{background:var(--tealbg);color:var(--teal);border:1px solid #0d948830}
 .tg.reg{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
 
 .fi-time{font-size:11px;color:var(--text3); font-weight:500;}
@@ -138,28 +147,34 @@ button, input, select{font-family: inherit;}
 .mini-i{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
 .mini-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
 .mini-txt{font-size:13px;color:var(--text2);line-height:1.5}
+.mini-txt strong{color:var(--text);font-weight:700}
 .dl-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .dl-txt{font-size:12px;font-weight:600;color:var(--text2)}
 .dl-date{font-size:11px;font-weight:500;color:var(--text3)}
 
 /* Country Grid */
-.cp-srch{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:10px 16px;color:var(--text);font-size:14px;width:100%;max-width:400px;outline:none;display:block;margin-bottom:20px;transition:border-color .15s;}
+.cp-srch{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:10px 16px;color:var(--text);font-size:14px;width:100%;max-width:400px;outline:none;display:block;margin-bottom:20px;transition:border-color .15s; font-family:'Inter', sans-serif;}
+.cp-srch:focus{border-color:var(--accent); box-shadow: 0 0 0 3px #1e40af15;}
+.cp-srch::placeholder{color:var(--text3)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-bottom:24px}
 .ccard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:20px;cursor:pointer;transition:all .2s;text-align:left;width:100%; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);}
-.ccard:hover,.ccard.sel{border-color:var(--accent);background:#1e40af05; transform:translateY(-2px);}
+.ccard:hover,.ccard.sel{border-color:var(--accent);background:#1e40af05; transform:translateY(-2px); box-shadow: 0 4px 6px rgba(15, 23, 42, 0.08);}
 .cflag{font-size:32px;margin-bottom:10px}
 .cname{font-size:15px;font-weight:700;color:var(--text)}
 .creg{font-size:12px;color:var(--text3);margin-top:4px; font-weight:600;}
-.cdet{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:4px;}
+.cdet{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:4px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);}
 .cdet-top{padding:24px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:20px;background:var(--bg3)}
 .cdet-flag{font-size:54px}
-.cdet-name{font-size:24px;font-weight:700;color:var(--text);}
+.cdet-name{font-size:24px;font-weight:700;color:var(--text); letter-spacing:-0.01em;}
 .cdet-meta{font-size:13px;color:var(--text3);margin-top:6px; font-weight:600;}
 .cdet-body{padding:24px 28px}
 .cdet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .cs{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:20px}
 .cs-ttl{font-size:11px;color:var(--text3);font-weight:700;margin-bottom:14px}
 .tr-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.tr-row:last-child{border-bottom:none}
+.tr-nm{font-size:13px;font-weight:600;color:var(--text2)}
+.tr-vl{font-size:12px;font-weight:500;color:var(--text)}
 .fta-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .fta-nm{font-size:13px;font-weight:600;color:var(--text2)}
 .fta-st{font-size:10px;padding:3px 8px;border-radius:4px; font-weight:700;}
@@ -168,31 +183,41 @@ button, input, select{font-family: inherit;}
 .cx-wrap{margin-top:20px}
 .cx-hdr{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--text3);margin-bottom:8px}
 .cx-trk{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
-.cx-fill{height:100%;border-radius:4px;}
-.abox{margin-top:12px;padding:14px 18px;border-radius:var(--r);font-size:13px;line-height:1.6;display:flex;gap:10px; font-weight:600;}
+.cx-fill{height:100%;border-radius:4px;transition:width .8s}
+.abox{margin-top:20px;padding:14px 18px;border-radius:var(--r);font-size:13px;line-height:1.6;display:flex;gap:10px; font-weight:600;}
 .abox.red{background:var(--redbg);color:#b91c1c;border:1px solid #dc262630}
 .abox.amber{background:var(--amberbg);color:#92400e;border:1px solid #d9770630}
 .empty{text-align:center;padding:40px;font-size:14px;color:var(--text3); font-weight:600;}
 
-/* Incentive Finder Styles */
+/* ==========================================
+   4. INCENTIVE FINDER STYLES
+   ========================================== */
 .inc-search-box { margin-bottom: 24px; }
-.inc-search-box input { width: 100%; max-width: 650px; padding: 14px 18px; border: 1px solid var(--border2); border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; }
+.inc-search-box input { width: 100%; max-width: 650px; padding: 14px 18px; border: 1px solid var(--border2); border-radius: 8px; font-size: 15px; font-family: 'Inter', sans-serif; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.inc-search-box input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px #1e40af15; }
+
 .inc-product-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 16px; display:flex; align-items:center; gap:12px;}
-.inc-hsn { background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 13px;}
+.inc-hsn { background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 4px; font-family: 'Fira Code', monospace; font-size: 13px; letter-spacing: 0.5px;}
 .inc-industry { margin-left: auto; color: var(--text3); font-size: 14px; font-weight: 500; }
-.inc-alert { background: #fef2f2; color: #991b1b; border: 1px solid #f87171; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; line-height: 1.6;}
+
+.inc-alert { background: #fef2f2; color: #991b1b; border: 1px solid #f87171; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; line-height: 1.6; font-weight: 500;}
+
 .inc-card { border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 16px; background-color: #0f172a; color: #f8fafc; }
 .inc-card h3 { margin: 0; font-size: 17px; display:flex; align-items:center; gap:10px;}
-.inc-badge { float: right; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-family: 'Fira Code', monospace; font-weight: 600;}
+.inc-badge { float: right; padding: 4px 10px; border-radius: 4px; font-size: 12px; font-family: 'Fira Code', monospace; font-weight: 600; letter-spacing: 0.5px;}
 .inc-badge.green { background: #064e3b; color: #34d399; }
 .inc-badge.blue { background: #1e3a8a; color: #93c5fd; }
+
 .inc-table { width: 100%; font-size: 14px; margin: 16px 0; color: #cbd5e1; border-collapse: collapse; }
 .inc-table td { padding-bottom: 10px; vertical-align: top;}
 .inc-table td:first-child { color: #94a3b8; width: 130px; font-weight: 600; }
+
 .inc-bullets { color: #cbd5e1; font-size: 13.5px; list-style: none; padding: 0; margin: 0 0 20px 0; }
 .inc-bullets li { margin-bottom: 8px; padding-left: 24px; position: relative; line-height: 1.5; }
 .inc-bullets li::before { content: '→'; color: #3b82f6; position: absolute; left: 0; font-weight: bold; }
+
 .inc-link { color: #60a5fa; font-size: 13px; text-decoration: none; font-weight: 600; display:inline-block; }
+.inc-link:hover { text-decoration: underline; color: #93c5fd; }
 
 /* ==========================================
    5. FTA EXPLORER STYLES
@@ -202,19 +227,16 @@ button, input, select{font-family: inherit;}
 .fta-dropdown { padding: 10px 16px; border-radius: var(--r); border: 1px solid var(--border2); background: var(--bg); font-size: 14px; font-weight: 600; color: var(--text); outline: none; min-width: 260px; cursor: pointer; }
 .fta-dropdown:focus { border-color: var(--accent); }
 
-/* Direction Switcher */
 .dir-switcher { display: flex; background: var(--bg3); padding: 4px; border-radius: var(--r); border: 1px solid var(--border); }
 .dir-btn { padding: 8px 16px; font-size: 12px; font-weight: 700; border: none; background: none; color: var(--text3); border-radius: 4px; cursor: pointer; transition: all .15s; }
 .dir-btn.active { background: var(--topbar-bg); color: #fff; }
 
-/* KPI Grid */
 .fta-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
 .fta-kpi-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 18px 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
 .fta-kpi-lbl { font-size: 10px; font-weight: 700; color: var(--text3); margin-bottom: 6px; }
 .fta-kpi-val { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
 .fta-kpi-sub { font-size: 12px; color: var(--text2); font-weight: 500; }
 
-/* Duty Calculator Box */
 .calc-card { background: #0f172a; color: #f8fafc; border-radius: var(--r2); padding: 24px; margin-bottom: 28px; border: 1px solid #334155; }
 .calc-header { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: #fff; }
 .calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
@@ -227,7 +249,6 @@ button, input, select{font-family: inherit;}
 .calc-out-val { font-size: 20px; font-weight: 700; color: #34d399; margin-top: 2px; }
 .calc-out-val.neutral { color: #cbd5e1; }
 
-/* Tariff Matrix Table */
 .matrix-sec { margin-bottom: 28px; }
 .sec-hdr { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
 .tbl-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
@@ -235,10 +256,9 @@ button, input, select{font-family: inherit;}
 .fta-table th { background: var(--bg3); padding: 12px 18px; font-size: 11px; font-weight: 700; color: var(--text3); border-bottom: 1px solid var(--border); text-transform: uppercase; letter-spacing: 0.05em; }
 .fta-table td { padding: 14px 18px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
 .fta-table tr:last-child td { border-bottom: none; }
-.badge-zero { background: var(--greenbg); color: var(--green); padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; border: 1px solid #05966930; }
-.badge-reduced { background: var(--amberbg); color: var(--amber); padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; border: 1px solid #d9770630; }
+.badge-zero { background: var(--greenbg); color: var(--green); padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; border: 1px solid #05966930; display: inline-block; }
+.badge-reduced { background: var(--amberbg); color: var(--amber); padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px; border: 1px solid #d9770630; display: inline-block; }
 
-/* Stakeholder Pillars */
 .stake-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
 .stake-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 20px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
 .stake-hdr { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
@@ -246,25 +266,17 @@ button, input, select{font-family: inherit;}
 .stake-list li { font-size: 13px; color: var(--text2); margin-bottom: 10px; padding-left: 18px; position: relative; line-height: 1.5; }
 .stake-list li::before { content: "•"; color: var(--accent); font-weight: bold; position: absolute; left: 0; }
 
-/* Execution Roadmap */
-.road-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 20px; }
-.road-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; position: relative; }
-.road-step { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; text-align: center; }
-.road-num { width: 26px; height: 26px; border-radius: 50%; background: var(--topbar-bg); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px auto; }
-.road-title { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-.road-desc { font-size: 11px; color: var(--text3); line-height: 1.4; }
-
-/* WIP Banner */
 .wip-box { background: var(--bg2); border: 1px dashed var(--border3); border-radius: var(--r2); padding: 60px 20px; text-align: center; margin: 20px 0; }
 .wip-icon { font-size: 42px; margin-bottom: 12px; }
 .wip-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
 .wip-sub { font-size: 14px; color: var(--text3); max-width: 500px; margin: 0 auto; line-height: 1.6; }
 
 @media(max-width:900px){
-  .fta-kpi-grid, .stake-grid, .road-steps { grid-template-columns: 1fr; }
+  .fta-kpi-grid, .stake-grid { grid-template-columns: 1fr; }
   .calc-form { grid-template-columns: 1fr; }
   .feed-layout { grid-template-columns: 1fr; }
   .cdet-grid { grid-template-columns: 1fr; }
+  .inc-product-title { flex-wrap: wrap; }
 }
 </style>
 </head>
@@ -290,8 +302,8 @@ button, input, select{font-family: inherit;}
 
 <div class="main">
 
-<!-- SECTION 1: TRADE FEED -->
 <div class="sec active" id="sec-feed">
+  
   <div class="filters" id="filters">
     <span class="fl micro-label">FILTER BY</span>
     <button class="chip active" data-f="all" onclick="window.setF('all',this)">All Updates</button>
@@ -310,7 +322,7 @@ button, input, select{font-family: inherit;}
         <div class="pb" id="heat"><div class="empty" style="padding:10px; font-size:12px;">Loading data...</div></div>
       </div>
       <div class="panel">
-        <div class="ph micro-label">DHL impact alerts</div>
+        <div class="ph micro-label">Impact alerts</div>
         <div class="pb" id="imp-alerts"><div class="empty" style="padding:10px; font-size:12px;">Loading alerts...</div></div>
       </div>
       <div class="panel">
@@ -321,14 +333,12 @@ button, input, select{font-family: inherit;}
   </div>
 </div>
 
-<!-- SECTION 2: COUNTRY PROFILES -->
 <div class="sec" id="sec-profiles">
   <input class="cp-srch" id="cp-srch" placeholder="Search country or region..." oninput="window.filterCP(this.value)">
   <div class="cgrid" id="cgrid"></div>
   <div id="cdet"></div>
 </div>
 
-<!-- SECTION 3: INCENTIVE FINDER -->
 <div class="sec" id="sec-incentives">
   <div class="inc-search-box">
     <input type="text" id="inc-search" placeholder="🔍 Enter HSN Code (e.g., 8708), Product, or Industry..." oninput="window.searchIncentives(this.value)">
@@ -338,7 +348,7 @@ button, input, select{font-family: inherit;}
   </div>
 </div>
 
-<!-- SECTION 4: FTA EXPLORER (NEW) -->
+<!-- SECTION 4: FTA EXPLORER -->
 <div class="sec" id="sec-fta">
   
   <div class="fta-select-bar">
@@ -358,154 +368,7 @@ button, input, select{font-family: inherit;}
     </div>
   </div>
 
-  <div id="fta-content-area">
-    <!-- Active Agreement View (India-UK) -->
-    
-    <!-- Executive KPI Cards -->
-    <div class="fta-kpi-grid">
-      <div class="fta-kpi-card">
-        <div class="fta-kpi-lbl">Duty-Free Line Coverage</div>
-        <div class="fta-kpi-val data-font" style="color:var(--green)">99.0%</div>
-        <div class="fta-kpi-sub">Zero duty on core export categories</div>
-      </div>
-      <div class="fta-kpi-card">
-        <div class="fta-kpi-lbl">Bilateral Trade Target</div>
-        <div class="fta-kpi-val data-font">₹2.5 Lakh Cr</div>
-        <div class="fta-kpi-sub">Projected volume expansion by 2030</div>
-      </div>
-      <div class="fta-kpi-card">
-        <div class="fta-kpi-lbl">Express Clearance SLA</div>
-        <div class="fta-kpi-val data-font" style="color:var(--accent)">&lt; 48 Hours</div>
-        <div class="fta-kpi-sub">Green-channel digital clearance</div>
-      </div>
-      <div class="fta-kpi-card">
-        <div class="fta-kpi-lbl">Service &amp; Mobility</div>
-        <div class="fta-kpi-val data-font">5 Years</div>
-        <div class="fta-kpi-sub">Dual Social Security tax exemption (DCC)</div>
-      </div>
-    </div>
-
-    <!-- Live Duty Savings Calculator -->
-    <div class="calc-card">
-      <div class="calc-header">
-        <span>🧮 CETA Duty Savings Calculator</span>
-        <span style="font-size:12px; font-weight:500; background:#334155; padding:3px 8px; border-radius:4px; color:#93c5fd;" id="calc-dir-tag">India → UK Corridor</span>
-      </div>
-      
-      <div class="calc-form">
-        <div class="calc-field">
-          <label>Select Product Category</label>
-          <select id="calc-category-select" onchange="window.recalculateDuty()"></select>
-        </div>
-        <div class="calc-field">
-          <label>Shipment Value (in Rupees ₹)</label>
-          <input type="number" id="calc-shipment-val" value="1000000" placeholder="e.g. 1000000" oninput="window.recalculateDuty()">
-        </div>
-      </div>
-
-      <div class="calc-out">
-        <div class="calc-out-item">
-          <div class="calc-out-lbl">Pre-FTA Duty Burden</div>
-          <div class="calc-out-val neutral data-font" id="calc-pre-tax">₹1,20,000</div>
-        </div>
-        <div class="calc-out-item">
-          <div class="calc-out-lbl">Post-FTA Duty Burden</div>
-          <div class="calc-out-val neutral data-font" id="calc-post-tax">₹0</div>
-        </div>
-        <div class="calc-out-item" style="border-left: 1px solid #334155; padding-left: 20px;">
-          <div class="calc-out-lbl">Direct Tariff Savings</div>
-          <div class="calc-out-val data-font" id="calc-savings">₹1,20,000</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tariff Matrix Table -->
-    <div class="matrix-sec">
-      <div class="sec-hdr">
-        <span>📊 Tariff Elimination Matrix (Pre- vs Post-FTA)</span>
-        <span class="micro-label" style="font-size:11px; color:var(--text3);" id="matrix-count-tag">Showing live categories</span>
-      </div>
-      <div class="tbl-wrap">
-        <table class="fta-table">
-          <thead>
-            <tr>
-              <th>Product Category</th>
-              <th>Pre-FTA Duty</th>
-              <th>Post-FTA Duty</th>
-              <th>Sector Impact &amp; Operational Detail</th>
-            </tr>
-          </thead>
-          <tbody id="fta-matrix-body">
-            <tr><td colspan="4" class="empty">Loading tariff data from Google Sheets...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Stakeholder Benefits -->
-    <div class="stake-grid">
-      <div class="stake-card">
-        <div class="stake-hdr">📦 Exporters Impact</div>
-        <ul class="stake-list">
-          <li>0% import duty across 99% of tariff lines on arrival.</li>
-          <li>Levels playing field against Vietnam and Bangladesh in European markets.</li>
-          <li>Simplified Rules of Origin (>35% local value addition threshold).</li>
-          <li>Dual tax relief for IT/technical personnel deployed in the UK.</li>
-        </ul>
-      </div>
-      <div class="stake-card">
-        <div class="stake-hdr">📥 Importers Impact</div>
-        <ul class="stake-list">
-          <li>Immediate reduction in landed cost for raw materials &amp; components.</li>
-          <li>Duty-free access to high-precision British manufacturing machinery.</li>
-          <li>Guaranteed 14-day customs SLA for complex agricultural goods.</li>
-          <li>Strict origin trace protections preventing third-party dumping.</li>
-        </ul>
-      </div>
-      <div class="stake-card">
-        <div class="stake-hdr">🚚 Logistics &amp; Express Carriers</div>
-        <ul class="stake-list">
-          <li>Fast-track 48-hour green channel clearance for express parcels.</li>
-          <li>Expected surge in air cargo utilization on London/Birmingham corridors.</li>
-          <li>Standardized digital manifest filing across ICEGATE and UK CDS systems.</li>
-          <li>Higher vessel utilization on direct Nhava Sheva / Mundra to Felixstowe lanes.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Customs Execution Roadmap -->
-    <div class="road-wrap">
-      <div class="sec-hdr" style="margin-bottom:18px;">🛣️ Logistics &amp; Customs Execution Roadmap</div>
-      <div class="road-steps">
-        <div class="road-step">
-          <div class="road-num">1</div>
-          <div class="road-title">Rules of Origin</div>
-          <div class="road-desc">Verify Product Specific Rules (PSR) &amp; local value addition (&gt;35%).</div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">2</div>
-          <div class="road-title">e-COO Issuance</div>
-          <div class="road-desc">Obtain digital Certificate of Origin via DGFT portal.</div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">3</div>
-          <div class="road-title">Advance Manifest</div>
-          <div class="road-desc">Pre-file manifests on ICEGATE or UK CDS before arrival.</div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">4</div>
-          <div class="road-title">Green Channel</div>
-          <div class="road-desc">Automated duty waiver &amp; zero-duty tariff application.</div>
-        </div>
-        <div class="road-step">
-          <div class="road-num">5</div>
-          <div class="road-title">&lt;48H Delivery</div>
-          <div class="road-desc">Express customs clearance to door delivery.</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
+  <div id="fta-content-area"></div>
 
 </div>
 
@@ -513,7 +376,7 @@ button, input, select{font-family: inherit;}
 
 <script>
 // ==========================================
-// 1. GLOBAL DATABASE & STATE ENGINE
+// 1. SMART GOOGLE SHEETS CONNECTION & AUTO ROUTER
 // ==========================================
 let FEED = []; 
 const GOOGLE_SHEET_ID = '1qxp4RnX0Q4c76somilUP2BSAhB6evk2yk8UAqhnxMx4'; 
@@ -523,85 +386,137 @@ let INCENTIVE_GUIDE = {};
 
 let FTA_IN_UK = [];
 let FTA_UK_IN = [];
-let activeDirection = 'IN_UK'; // 'IN_UK' or 'UK_IN'
+let activeDirection = 'IN_UK';
+
+// NEW: DYNAMIC ROADMAP HTML VARIABLES
+const exporterRoadmapHTML = `
+<h2 style="font-size:18px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px;color:var(--text)"><span>📤</span> Exporter Roadmap — India to UK</h2>
+<p style="font-size:13px;color:var(--text3);margin:0 0 20px">Claiming preferential duty when shipping Indian-origin goods into the UK</p>
+<div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:8px">
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">1</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Rules of Origin</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Confirm HS code and check the product-specific rule (tariff shift, QVC, or wholly obtained) under Annex 3A.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">2</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">DSC-IEC Link</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Link a valid Digital Signature Certificate to your Import Export Code for e-filing.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">3</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">e-PCoO Issuance</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Apply on DGFT Trade Connect - self-declare (free) or route via a notified EPC/Chamber.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">4</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Verification, if flagged</p>
+<p style="font-size:12px;color:var(--text3);margin:0">System auto-routes to your jurisdictional DGFT Regional Authority or SEZ office when review is triggered.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">5</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Export Documentation</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Invoice, packing list, shipping bill via ICEGATE, and the PCoO travel with the shipment.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--greenbg);border:1px solid #05966930;border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">6</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--green)">UK Clearance</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Buyer's broker presents the PCoO to HMRC, which applies the preferential rate.</p>
+</div>
+</div>`;
+
+const importerRoadmapHTML = `
+<h2 style="font-size:18px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:8px;color:var(--text)"><span>📥</span> Importer Roadmap — UK to India</h2>
+<p style="font-size:13px;color:var(--text3);margin:0 0 20px">Claiming preferential duty when bringing UK-origin goods into India</p>
+<div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:8px">
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">1</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Origin Declaration</p>
+<p style="font-size:12px;color:var(--text3);margin:0">UK supplier self-certifies origin using the Annexure-B format - no third-party certificate involved.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">2</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Dual-Channel Authentication</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Supplier emails the declaration to CBIC's nodal address and your ICEGATE address together - generates a URN.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">3</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Classify &amp; Check Duty Table</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Confirm HS code and whether the line is flat-rate or Tariff Rate Quota-bound (e.g. autos).</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">4</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">File Bill of Entry</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Quote the URN and declare the preferential claim in your Bill of Entry.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--text);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">5</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--text)">Form I, if requested</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Keep origin evidence on file under CAROTAR Rule 4 - only produced if the officer asks.</p>
+</div>
+<div style="min-width:200px;flex:1;background:var(--greenbg);border:1px solid #05966930;border-radius:12px;padding:18px 16px;text-align:center;box-shadow:0 1px 3px rgba(15,23,42,0.04);">
+<div style="width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin:0 auto 12px">6</div>
+<p style="font-weight:600;font-size:14px;margin:0 0 6px;color:var(--green)">Clearance &amp; Duty Payment</p>
+<p style="font-size:12px;color:var(--text3);margin:0">Preferential or TRQ-bound rate applied; goods released.</p>
+</div>
+</div>`;
+
 
 async function loadLiveTradeData() {
   try {
     const url = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json`;
     const response = await fetch(url);
     const text = await response.text();
+    
     const rawJson = JSON.parse(text.substring(47, text.length - 2));
     
     FEED = rawJson.table.rows.map(row => {
-      let rawType = (row.c[0] && row.c[0].v) ? String(row.c[0].v).toLowerCase().trim() : '';
       let titleStr = (row.c[1] && row.c[1].v) ? String(row.c[1].v) : '';
       let descStr = (row.c[2] && row.c[2].v) ? String(row.c[2].v) : '';
-      let lookText = (titleStr + " " + descStr).toLowerCase();
-      let dynamicType = 'general'; 
       
-      if (rawType === 'fta' || rawType === 'tariff' || rawType === 'customs') dynamicType = rawType;
+      let lookText = (titleStr + " " + descStr).toLowerCase();
+      let dynamicType = 'general';
+      
+      if (lookText.includes('fta') || lookText.includes('pact') || lookText.includes('trade agreement') || lookText.includes('cepa') || lookText.includes('negotiation')) {
+        dynamicType = 'fta';
+      } 
+      else if (lookText.includes('tariff') || lookText.includes('duty') || lookText.includes('duties') || lookText.includes('anti-dumping') || lookText.includes('tax')) {
+        dynamicType = 'tariff';
+      } 
+      else if (lookText.includes('custom') || lookText.includes('regulation') || lookText.includes('compliance') || lookText.includes('cbam') || lookText.includes('dgft') || lookText.includes('cbic')) {
+        dynamicType = 'customs';
+      } 
+      else if (lookText.includes('corridor') || lookText.includes('lane') || lookText.includes('india-uae') || lookText.includes('india-usa') || lookText.includes('india-eu') || lookText.includes('india-singapore') || lookText.includes('india-uk') || lookText.includes('india-gcc') || lookText.includes('bilateral')) {
+        dynamicType = 'alerts';
+      } 
       else {
-        if (lookText.includes('fta') || lookText.includes('pact') || lookText.includes('cepa')) dynamicType = 'fta';
-        else if (lookText.includes('tariff') || lookText.includes('duty') || lookText.includes('tax')) dynamicType = 'tariff';
-        else if (lookText.includes('custom') || lookText.includes('compliance') || lookText.includes('cbam')) dynamicType = 'customs';
-        else if (rawType === 'alerts' || rawType === 'alert' || lookText.includes('corridor')) dynamicType = 'alerts';
+        let rawType = (row.c[0] && row.c[0].v) ? String(row.c[0].v).toLowerCase().trim() : '';
+        if (rawType.includes('fta')) dynamicType = 'fta';
+        else if (rawType.includes('tariff')) dynamicType = 'tariff';
+        else if (rawType.includes('custom')) dynamicType = 'customs';
+        else if (rawType.includes('alert')) dynamicType = 'alerts';
+        else dynamicType = 'general';
       }
 
       return {
-        type: dynamicType,
-        title: titleStr,
-        desc: descStr,
+        type:      dynamicType, 
+        title:     titleStr,
+        desc:      descStr,
         countries: (row.c[3] && row.c[3].v) ? String(row.c[3].v) : '',
-        time: (row.c[4] && row.c[4].v) ? String(row.c[4].v) : '',
-        impact: (row.c[5] && row.c[5].v) ? String(row.c[5].v).toLowerCase().trim() : 'low',
-        region: (row.c[6] && row.c[6].v) ? String(row.c[6].v) : '',
-        url: (row.c[7] && row.c[7].v) ? String(row.c[7].v) : '#'
+        time:      (row.c[4] && row.c[4].v) ? String(row.c[4].v) : '',
+        impact:    (row.c[5] && row.c[5].v) ? String(row.c[5].v).toLowerCase().trim() : 'low',
+        region:    (row.c[6] && row.c[6].v) ? String(row.c[6].v) : '',
+        url:       (row.c[7] && row.c[7].v) ? String(row.c[7].v) : '#'
       };
     });
-
     FEED = FEED.filter(x => x.type !== 'type' && x.title.toLowerCase() !== 'title').reverse();
+    
     window.renderFeed();
     window.renderSidePanels(); 
   } catch (error) {
-    console.error("Failed to connect to Google Sheets Feed:", error);
-  }
-}
-
-async function loadFTAExplorerData() {
-  try {
-    // Load INDIA->UK
-    const url1 = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('INDIA->UK')}`;
-    const res1 = await fetch(url1);
-    const text1 = await res1.text();
-    const json1 = JSON.parse(text1.substring(47, text1.length - 2));
-
-    FTA_IN_UK = json1.table.rows.map(row => ({
-      category: row.c[0] && row.c[0].v ? String(row.c[0].v) : '',
-      preDuty: row.c[1] && row.c[1].v ? String(row.c[1].v) : '',
-      postDuty: row.c[2] && row.c[2].v ? String(row.c[2].v) : '',
-      impact: row.c[3] && row.c[3].v ? String(row.c[3].v) : '',
-      preNum: row.c[4] && row.c[4].v !== null ? parseFloat(row.c[4].v) : 0,
-      postNum: row.c[5] && row.c[5].v !== null ? parseFloat(row.c[5].v) : 0
-    })).filter(x => x.category && !x.category.toLowerCase().includes('product category'));
-
-    // Load UK->INDIA
-    const url2 = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('UK->INDIA')}`;
-    const res2 = await fetch(url2);
-    const text2 = await res2.text();
-    const json2 = JSON.parse(text2.substring(47, text2.length - 2));
-
-    FTA_UK_IN = json2.table.rows.map(row => ({
-      category: row.c[0] && row.c[0].v ? String(row.c[0].v) : '',
-      preDuty: row.c[1] && row.c[1].v ? String(row.c[1].v) : '',
-      postDuty: row.c[2] && row.c[2].v ? String(row.c[2].v) : '',
-      impact: row.c[3] && row.c[3].v ? String(row.c[3].v) : '',
-      preNum: row.c[4] && row.c[4].v !== null ? parseFloat(row.c[4].v) : 0,
-      postNum: row.c[5] && row.c[5].v !== null ? parseFloat(row.c[5].v) : 0
-    })).filter(x => x.category && !x.category.toLowerCase().includes('product category'));
-
-    window.renderFTATableAndCalc();
-  } catch (e) {
-    console.error("Failed to load FTA Explorer Sheet Data:", e);
+    console.error("Failed to connect to Google Sheets:", error);
+    const feedEl = document.getElementById('feed');
+    if (feedEl) feedEl.innerHTML = '<div class="empty" style="color:#dc2626;">Error connecting to database. Make sure link sharing is on.</div>';
   }
 }
 
@@ -625,28 +540,123 @@ async function loadIncentiveData() {
 
     setStaticGuide();
   } catch (e) {
-    console.error("Failed to load Incentive Database:", e);
+    console.error("Failed to load Incentive Database from Google Sheets:", e);
+    document.getElementById('inc-results').innerHTML = '<div class="empty" style="color:#dc2626; border-color:#f87171;">Failed to connect to Google Sheets. Ensure the sheet is named "Scheme Database" and link sharing is ON.</div>';
+  }
+}
+
+// LOAD FTA DATA 
+async function loadFTAExplorerData() {
+  try {
+    const extractCellString = cell => {
+      if (!cell || cell === null) return '';
+      if (cell.f !== undefined && cell.f !== null) return String(cell.f);
+      if (cell.v !== undefined && cell.v !== null) return String(cell.v);
+      return '';
+    };
+
+    // Load INDIA->UK
+    const url1 = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('INDIA->UK')}`;
+    const res1 = await fetch(url1);
+    const text1 = await res1.text();
+    const json1 = JSON.parse(text1.substring(47, text1.length - 2));
+
+    FTA_IN_UK = json1.table.rows.map(row => {
+      let pDuty = extractCellString(row.c[2]);
+      if (pDuty === '0') pDuty = '0%';
+      
+      let prDuty = extractCellString(row.c[1]);
+      let preNumVal = row.c[4] && row.c[4].v !== null && row.c[4].v !== undefined ? parseFloat(row.c[4].v) : 0;
+      if ((!prDuty || prDuty.trim() === '') && preNumVal > 0) {
+        prDuty = preNumVal + '%';
+      }
+
+      return {
+        category: extractCellString(row.c[0]),
+        preDuty: prDuty,
+        postDuty: pDuty,
+        impact: extractCellString(row.c[3]),
+        preNum: preNumVal,
+        postNum: row.c[5] && row.c[5].v !== null && row.c[5].v !== undefined ? parseFloat(row.c[5].v) : 0
+      };
+    }).filter(x => x.category && !x.category.toLowerCase().includes('product category'));
+
+    // Load UK->INDIA
+    const url2 = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent('UK->INDIA')}`;
+    const res2 = await fetch(url2);
+    const text2 = await res2.text();
+    const json2 = JSON.parse(text2.substring(47, text2.length - 2));
+
+    FTA_UK_IN = json2.table.rows.map(row => {
+      let pDuty = extractCellString(row.c[2]);
+      if (pDuty === '0') pDuty = '0%';
+      
+      let prDuty = extractCellString(row.c[1]);
+      let preNumVal = row.c[4] && row.c[4].v !== null && row.c[4].v !== undefined ? parseFloat(row.c[4].v) : 0;
+      if ((!prDuty || prDuty.trim() === '') && preNumVal > 0) {
+        prDuty = preNumVal + '%';
+      }
+
+      return {
+        category: extractCellString(row.c[0]),
+        preDuty: prDuty,
+        postDuty: pDuty,
+        impact: extractCellString(row.c[3]),
+        preNum: preNumVal,
+        postNum: row.c[5] && row.c[5].v !== null && row.c[5].v !== undefined ? parseFloat(row.c[5].v) : 0
+      };
+    }).filter(x => x.category && !x.category.toLowerCase().includes('product category'));
+
+    window.switchFTAPact('IND-UK');
+  } catch (e) {
+    console.error("Failed to load FTA Explorer Sheet Data:", e);
   }
 }
 
 function setStaticGuide() {
   INCENTIVE_GUIDE = {
-    'RoDTEP': { desc: 'Remission of Duties & Taxes on Exported Products.', claim: 'ICEGATE declaration on Shipping Bill.', bullets: ['Must declare at time of export', 'e-scrip via ICEGATE'], link: 'https://www.dgft.gov.in/' },
-    'Duty Drawback (AIR)': { desc: 'Customs duty refund on imported inputs.', claim: 'Declare code on Shipping Bill.', bullets: ['Auto-credited after EGM filing', 'Cannot mix with AA on same input'], link: 'https://www.icegate.gov.in/' },
-    'EPCG Scheme': { desc: 'Duty-free import of capital goods.', claim: 'Apply on DGFT portal.', bullets: ['Export obligation 6x duty saved', '6-year window'], link: 'https://www.dgft.gov.in/' },
-    'Advance Authorisation': { desc: 'Duty-free raw material import.', claim: 'Apply via DGFT regional office.', bullets: ['18-month export obligation window', 'Manufacturer-exporter focused'], link: 'https://www.dgft.gov.in/' }
+    'RoDTEP': {
+       desc: 'Remission of Duties & Taxes on Exported Products. Refunds embedded state/central/local taxes not covered elsewhere. Issued as transferable e-scrip via ICEGATE.',
+       claim: 'ICEGATE — declare on Shipping Bill at time of export. Cannot claim after export. DGFT portal for rate lookup (Appendix 4R).',
+       bullets: ['Must be declared on the Shipping Bill at time of export — no retrospective claims', 'Valid IEC and ICEGATE registration required', 'Available to DTA exporters; SEZ/EOU/AA holders covered under Appendix 4RE'],
+       link: 'https://www.dgft.gov.in/'
+    },
+    'Duty Drawback (AIR)': {
+       desc: 'Customs & Central Excise duty refund on imported inputs used in exported goods. Two rates: AIR (suffix B, no proof) and Brand Rate (suffix D, actual duty paid).',
+       claim: 'Declare drawback code in Shipping Bill. Refund auto-credited to IEC-linked bank account after EGM filing.',
+       bullets: ['Cannot be combined with Advance Authorisation on the exact same inputs', 'Two schedules: AIR (standard, no proof needed) or Brand Rate (actual duty paid, needs documentation)', 'Claimed directly at the time of filing the Shipping Bill'],
+       link: 'https://www.icegate.gov.in/'
+    },
+    'EPCG Scheme': {
+       desc: 'Authorisation to import capital goods for pre-production, production, or post-production at reduced or ZERO duty.',
+       claim: 'Apply online via DGFT portal (ANF-5A). Chartered Engineer certificate mandatory.',
+       bullets: ['Export obligation = 6x the duty saved, to be fulfilled within a strict 6-year window', 'Applicable to manufacturer-exporters and merchant exporters with supporting manufacturer', 'Highly useful when upgrading machinery for export-oriented production plants'],
+       link: 'https://www.dgft.gov.in/'
+    },
+    'Advance Authorisation': {
+       desc: 'Duty-free import of raw materials/inputs physically incorporated into the export product, per SION norms.',
+       claim: 'Apply via DGFT regional office. SION fixation needed if norms do not exist.',
+       bullets: ['Must be a manufacturer-exporter, or merchant exporter tied closely to a supporting manufacturer', 'Export obligation must be fulfilled within 18 months from the date of authorisation issue', 'Strictly non-combinable with Duty Drawback on the exact same input raw materials'],
+       link: 'https://www.dgft.gov.in/'
+    }
   };
 }
 
 // ==========================================
-// 2. NAVIGATION & TAB SWITCHER
+// 2. GLOBAL SYSTEM EVENT DELEGATION
 // ==========================================
 window.showSec = function(id, el) {
-  document.querySelectorAll('.sec').forEach(s => { s.classList.remove('active'); s.style.display = 'none'; });
+  document.querySelectorAll('.sec').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none';
+  });
   document.querySelectorAll('.navtab').forEach(t => t.classList.remove('active'));
   
   const target = document.getElementById('sec-' + id);
-  if(target) { target.classList.add('active'); target.style.display = 'block'; }
+  if(target) {
+    target.classList.add('active');
+    target.style.display = 'block';
+  }
   if(el) el.classList.add('active');
 };
 
@@ -657,220 +667,85 @@ document.addEventListener('click', function(event) {
     'tab-incentives': 'incentives',
     'tab-fta': 'fta'
   };
-  if (tabs[event.target.id]) window.showSec(tabs[event.target.id], event.target);
+
+  if (tabs[event.target.id]) {
+    window.showSec(tabs[event.target.id], event.target);
+  }
 });
 
 // ==========================================
-// 3. FTA EXPLORER LOGIC
+// 3. STATIC RESOURCES
 // ==========================================
-window.switchFTAPact = function(pactCode) {
-  const area = document.getElementById('fta-content-area');
-  const dirSwitcher = document.getElementById('dir-switcher-wrap');
+const DEADLINES = [
+  { t: 'IEC Annual Updation', d: 'June 30, 2026', c: '#dc2626' },
+  { t: 'Export Obligation Extension', d: 'Aug 31, 2026', c: '#d97706' },
+  { t: 'New FEMA Rules Take Effect', d: 'Oct 1, 2026', c: '#059669' },
+];
 
-  if (pactCode === 'IND-UK') {
-    dirSwitcher.style.display = 'flex';
-    area.innerHTML = `
-      <div class="fta-kpi-grid">
-        <div class="fta-kpi-card">
-          <div class="fta-kpi-lbl">Duty-Free Line Coverage</div>
-          <div class="fta-kpi-val data-font" style="color:var(--green)">99.0%</div>
-          <div class="fta-kpi-sub">Zero duty on core export categories</div>
-        </div>
-        <div class="fta-kpi-card">
-          <div class="fta-kpi-lbl">Bilateral Trade Target</div>
-          <div class="fta-kpi-val data-font">₹2.5 Lakh Cr</div>
-          <div class="fta-kpi-sub">Projected volume expansion by 2030</div>
-        </div>
-        <div class="fta-kpi-card">
-          <div class="fta-kpi-lbl">Express Clearance SLA</div>
-          <div class="fta-kpi-val data-font" style="color:var(--accent)">&lt; 48 Hours</div>
-          <div class="fta-kpi-sub">Green-channel digital clearance</div>
-        </div>
-        <div class="fta-kpi-card">
-          <div class="fta-kpi-lbl">Service &amp; Mobility</div>
-          <div class="fta-kpi-val data-font">5 Years</div>
-          <div class="fta-kpi-sub">Dual Social Security tax exemption (DCC)</div>
-        </div>
-      </div>
-
-      <div class="calc-card">
-        <div class="calc-header">
-          <span>🧮 CETA Duty Savings Calculator</span>
-          <span style="font-size:12px; font-weight:500; background:#334155; padding:3px 8px; border-radius:4px; color:#93c5fd;" id="calc-dir-tag">India → UK Corridor</span>
-        </div>
-        <div class="calc-form">
-          <div class="calc-field">
-            <label>Select Product Category</label>
-            <select id="calc-category-select" onchange="window.recalculateDuty()"></select>
-          </div>
-          <div class="calc-field">
-            <label>Shipment Value (in Rupees ₹)</label>
-            <input type="number" id="calc-shipment-val" value="1000000" placeholder="e.g. 1000000" oninput="window.recalculateDuty()">
-          </div>
-        </div>
-        <div class="calc-out">
-          <div class="calc-out-item">
-            <div class="calc-out-lbl">Pre-FTA Duty Burden</div>
-            <div class="calc-out-val neutral data-font" id="calc-pre-tax">₹1,20,000</div>
-          </div>
-          <div class="calc-out-item">
-            <div class="calc-out-lbl">Post-FTA Duty Burden</div>
-            <div class="calc-out-val neutral data-font" id="calc-post-tax">₹0</div>
-          </div>
-          <div class="calc-out-item" style="border-left: 1px solid #334155; padding-left: 20px;">
-            <div class="calc-out-lbl">Direct Tariff Savings</div>
-            <div class="calc-out-val data-font" id="calc-savings">₹1,20,000</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="matrix-sec">
-        <div class="sec-hdr">
-          <span>📊 Tariff Elimination Matrix (Pre- vs Post-FTA)</span>
-          <span class="micro-label" style="font-size:11px; color:var(--text3);" id="matrix-count-tag">Showing live categories</span>
-        </div>
-        <div class="tbl-wrap">
-          <table class="fta-table">
-            <thead>
-              <tr>
-                <th>Product Category</th>
-                <th>Pre-FTA Duty</th>
-                <th>Post-FTA Duty</th>
-                <th>Sector Impact &amp; Operational Detail</th>
-              </tr>
-            </thead>
-            <tbody id="fta-matrix-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="stake-grid">
-        <div class="stake-card">
-          <div class="stake-hdr">📦 Exporters Impact</div>
-          <ul class="stake-list">
-            <li>0% import duty across 99% of tariff lines on arrival.</li>
-            <li>Levels playing field against Vietnam and Bangladesh in European markets.</li>
-            <li>Simplified Rules of Origin (&gt;35% local value addition threshold).</li>
-            <li>Dual tax relief for IT/technical personnel deployed in the UK.</li>
-          </ul>
-        </div>
-        <div class="stake-card">
-          <div class="stake-hdr">📥 Importers Impact</div>
-          <ul class="stake-list">
-            <li>Immediate reduction in landed cost for raw materials &amp; components.</li>
-            <li>Duty-free access to high-precision British manufacturing machinery.</li>
-            <li>Guaranteed 14-day customs SLA for complex agricultural goods.</li>
-            <li>Strict origin trace protections preventing third-party dumping.</li>
-          </ul>
-        </div>
-        <div class="stake-card">
-          <div class="stake-hdr">🚚 Logistics &amp; Express Carriers</div>
-          <ul class="stake-list">
-            <li>Fast-track 48-hour green channel clearance for express parcels.</li>
-            <li>Expected surge in air cargo utilization on London/Birmingham corridors.</li>
-            <li>Standardized digital manifest filing across ICEGATE and UK CDS systems.</li>
-            <li>Higher vessel utilization on direct Nhava Sheva / Mundra to Felixstowe lanes.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="road-wrap">
-        <div class="sec-hdr" style="margin-bottom:18px;">🛣️ Logistics &amp; Customs Execution Roadmap</div>
-        <div class="road-steps">
-          <div class="road-step"><div class="road-num">1</div><div class="road-title">Rules of Origin</div><div class="road-desc">Verify Product Specific Rules (PSR) &amp; value addition (&gt;35%).</div></div>
-          <div class="road-step"><div class="road-num">2</div><div class="road-title">e-COO Issuance</div><div class="road-desc">Obtain digital Certificate of Origin via DGFT portal.</div></div>
-          <div class="road-step"><div class="road-num">3</div><div class="road-title">Advance Manifest</div><div class="road-desc">Pre-file manifests on ICEGATE or UK CDS before arrival.</div></div>
-          <div class="road-step"><div class="road-num">4</div><div class="road-title">Green Channel</div><div class="road-desc">Automated duty waiver &amp; zero-duty tariff application.</div></div>
-          <div class="road-step"><div class="road-num">5</div><div class="road-title">&lt;48H Delivery</div><div class="road-desc">Express customs clearance to door delivery.</div></div>
-        </div>
-      </div>`;
-      
-    window.renderFTATableAndCalc();
-  } else {
-    dirSwitcher.style.display = 'none';
-    area.innerHTML = `
-      <div class="wip-box">
-        <div class="wip-icon">🚧</div>
-        <div class="wip-title">Agreement Analysis: WIP</div>
-        <div class="wip-sub">The tariff elimination matrix, calculator parameters, and logistics roadmap for this trade agreement are currently under active development and data verification. Check back shortly!</div>
-      </div>`;
-  }
-}
-
-window.switchDirection = function(dir) {
-  activeDirection = dir;
-  document.getElementById('dir-in-uk').classList.toggle('active', dir === 'IN_UK');
-  document.getElementById('dir-uk-in').classList.toggle('active', dir === 'UK_IN');
-  const tag = document.getElementById('calc-dir-tag');
-  if(tag) tag.textContent = dir === 'IN_UK' ? 'India → UK Corridor' : 'UK → India Corridor';
-  window.renderFTATableAndCalc();
-}
-
-window.renderFTATableAndCalc = function() {
-  const currentDataset = activeDirection === 'IN_UK' ? FTA_IN_UK : FTA_UK_IN;
-  const tbody = document.getElementById('fta-matrix-body');
-  const select = document.getElementById('calc-category-select');
-  if (!tbody) return;
-
-  if (!currentDataset || currentDataset.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="4" class="empty">No live tariff rows loaded. Ensure the tab name matches "INDIA->UK" or "UK->INDIA" in Google Sheets.</td></tr>`;
-    return;
-  }
-
-  // Render Table Rows
-  tbody.innerHTML = currentDataset.map(item => {
-    let badgeClass = item.postDuty.includes('0%') ? 'badge-zero' : 'badge-reduced';
-    return `
-      <tr>
-        <td style="font-weight:700;">${item.category}</td>
-        <td><span class="data-font">${item.preDuty}</span></td>
-        <td><span class="${badgeClass}">${item.postDuty}</span></td>
-        <td style="color:var(--text2); font-size:13px;">${item.impact}</td>
-      </tr>`;
-  }).join('');
-
-  const countTag = document.getElementById('matrix-count-tag');
-  if(countTag) countTag.textContent = `${currentDataset.length} Active Categories`;
-
-  // Populate Dropdown for Calculator
-  if(select) {
-    select.innerHTML = currentDataset.map((item, idx) => `<option value="${idx}">${item.category} (Pre: ${item.preDuty} → Post: ${item.postDuty})</option>`).join('');
-  }
-
-  window.recalculateDuty();
-}
-
-window.recalculateDuty = function() {
-  const currentDataset = activeDirection === 'IN_UK' ? FTA_IN_UK : FTA_UK_IN;
-  const select = document.getElementById('calc-category-select');
-  const input = document.getElementById('calc-shipment-val');
+const COUNTRIES = {
+  IN: { 
+    flag: '🇮🇳', name: 'India', region: 'South Asia', 
+    exp: [['Engineering goods', '$109B'], ['Petroleum products', '$84B'], ['Electronics & IT', '$35B'], ['Gems & jewellery', '$32B'], ['Pharmaceuticals', '$27B']], 
+    imp: [['Crude oil', '$135B'], ['Electronic components', '$75B'], ['Gold', '$42B'], ['Machinery', '$40B'], ['Coal & Coke', '$30B']], 
+    ftas: [['SAFTA', 'active'], ['India–UAE CEPA', 'active'], ['India–Australia ECTA', 'active'], ['India–EFTA TEPA', 'active'], ['India–UK FTA', 'active'], ['India–GCC FTA', 'nego']], 
+    cx: 74, 
+    alert: { t: 'Higher duties (15%) introduced on precious metals (gold, silver) to curb overseas purchases and ease forex pressure.', c: 'red' }, 
+    warn: null 
+  },
   
-  const preEl = document.getElementById('calc-pre-tax');
-  const postEl = document.getElementById('calc-post-tax');
-  const saveEl = document.getElementById('calc-savings');
+  CN: { 
+    flag: '🇨🇳', name: 'China', region: 'East Asia', 
+    exp: [['Electronics & machinery', '$950B'], ['Electric Vehicles (EVs)', '$110B'], ['Textiles', '$280B'], ['Plastics', '$125B'], ['Steel products', '$80B']], 
+    imp: [['Semiconductors', '$390B'], ['Crude oil', '$330B'], ['Iron ore', '$115B'], ['Soybeans', '$60B'], ['Auto parts', '$40B']], 
+    ftas: [['RCEP', 'active'], ['China–ASEAN', 'active'], ['China–Australia FTA', 'active'], ['China–GCC FTA', 'nego']], 
+    cx: 70, 
+    alert: { t: 'New 2026 U.S. Section 301 restructuring finalized, targeting Chinese imports with a duty burden of roughly 47% and creating structural,long-term levies.', c: 'red' }, 
+    warn: { t: 'EU definitive anti-dumping duties on EVs (up to 35%) actively enforced.', c: 'amber' } 
+  },
+  
+  US: { 
+    flag: '🇺🇸', name: 'United States', region: 'North America', 
+    exp: [['Petroleum & LNG', '$230B'], ['Machinery', '$210B'], ['Aircraft & Parts', '$120B'], ['Vehicles', '$60B'], ['Pharmaceuticals', '$55B']], 
+    imp: [['Consumer electronics', '$390B'], ['Vehicles', '$290B'], ['Machinery', '$260B'], ['Pharmaceuticals', '$150B'], ['Crude oil', '$135B']], 
+    ftas: [['USMCA', 'active'], ['US–Korea FTA', 'active'], ['US–Japan FTA', 'active'], ['Indo-Pacific IPEF', 'nego']], 
+    cx: 58, 
+    alert: { t: 'U.S. Section 232 tariffs imposing a 100% duty on patented pharmaceutical imports are set to take effect for large companies in July 2026.', c: 'amber' }, 
+    warn: null 
+  },
+  
+  DE: { 
+    flag: '🇩🇪', name: 'Germany', region: 'Europe', 
+    exp: [['Vehicles & parts', '$270B'], ['Machinery', '$190B'], ['Pharmaceuticals', '$105B'], ['Electronics', '$70B'], ['Chemicals', '$60B']], 
+    imp: [['Vehicles', '$90B'], ['Petroleum & Gas', '$80B'], ['Electronics', '$75B'], ['Medical equipment', '$45B'], ['Agricultural goods', '$40B']], 
+    ftas: [['EU Single Market', 'active'], ['EU–Japan EPA', 'active'], ['EU–Canada CETA', 'active'], ['EU–UK TCA', 'active'], ['EU–Mercosur', 'nego']], 
+    cx: 36, 
+    alert: null, 
+    warn: { t: 'The EU completely eliminated the tariff exemption for parcels under 150 euros as of July 1, 2026, now subject to a fixed 3-euro customs duty.', c: 'amber' } 
+  },
 
-  if (!select || !input || !currentDataset.length) return;
+  AE: { 
+    flag: '🇦🇪', name: 'United Arab Emirates', region: 'Middle East', 
+    exp: [['Crude oil', '$110B'], ['Refined petroleum', '$50B'], ['Gold', '$35B'], ['Re-exports (Electronics)', '$30B'], ['Natural gas', '$25B']], 
+    imp: [['Gold', '$45B'], ['Broadcasting equipment', '$22B'], ['Vehicles', '$18B'], ['Jewelry', '$15B'], ['Refined petroleum', '$12B']], 
+    ftas: [['GCC Customs Union', 'active'], ['UAE–India CEPA', 'active'], ['UAE–Turkey CEPA', 'active'], ['UAE–Indonesia CEPA', 'active'], ['UAE–South Korea CEPA', 'active']], 
+    cx: 22, 
+    alert: null, 
+    warn: { t: 'Ongoing Red Sea geopolitical tensions and Strait of Hormuz instability continue to force structural rerouting of vessels globally, severely impacting regional transit predictability.', c: 'amber' } 
+  },
 
-  const selectedIdx = parseInt(select.value) || 0;
-  const item = currentDataset[selectedIdx] || currentDataset[0];
-  const shipmentVal = parseFloat(input.value) || 0;
-
-  const preDutyPct = item.preNum || 0;
-  const postDutyPct = item.postNum || 0;
-
-  const preDutyTax = shipmentVal * (preDutyPct / 100);
-  const postDutyTax = shipmentVal * (postDutyPct / 100);
-  const directSavings = preDutyTax - postDutyTax;
-
-  const formatINR = num => '₹' + Math.round(num).toLocaleString('en-IN');
-
-  if(preEl) preEl.textContent = formatINR(preDutyTax);
-  if(postEl) postEl.textContent = formatINR(postDutyTax);
-  if(saveEl) saveEl.textContent = formatINR(directSavings);
-}
+  GB: { 
+    flag: '🇬🇧', name: 'United Kingdom', region: 'Europe', 
+    exp: [['Machinery', '$75B'], ['Vehicles', '$45B'], ['Gold & Precious Metals', '$40B'], ['Pharmaceuticals', '$30B'], ['Crude oil', '$25B']], 
+    imp: [['Precious metals', '$85B'], ['Machinery', '$70B'], ['Vehicles', '$60B'], ['Electronic equipment', '$55B'], ['Mineral fuels', '$50B']], 
+    ftas: [['UK–EU TCA', 'active'], ['CPTPP', 'active'], ['UK–Australia FTA', 'active'], ['UK–Japan CEPA', 'active'], ['UK–India FTA', 'nego']], 
+    cx: 48, 
+    alert: { t: 'The India-UK CETA (Comprehensive Economic and Trade Agreement) and Double Contribution Convention officially launch on July 15, 2026.', c: 'amber' }, 
+    warn: null 
+  }
+};
 
 // ==========================================
-// 4. INCENTIVE & FEED RENDERING
+// 4. INCENTIVE FINDER LOGIC
 // ==========================================
 window.searchIncentives = function(query) {
   const container = document.getElementById('inc-results');
@@ -878,16 +753,19 @@ window.searchIncentives = function(query) {
     container.innerHTML = '<div class="empty">Type an HSN code, product, or industry to view eligible financial schemes.</div>';
     return;
   }
+  
   const term = query.toLowerCase();
   const matches = INCENTIVE_DB.filter(x => 
     String(x.hsn).toLowerCase().includes(term) ||
     String(x.product).toLowerCase().includes(term) ||
     String(x.industry).toLowerCase().includes(term)
   );
+  
   if (matches.length === 0) {
-    container.innerHTML = '<div class="empty">No matching schemes found for this query.</div>';
+    container.innerHTML = '<div class="empty">No matching schemes found for this query in the database.</div>';
     return;
   }
+  
   renderOption1Card(matches[0]);
 }
 
@@ -900,6 +778,7 @@ function renderOption1Card(item) {
     </div>`;
   
   let warnings = [];
+  
   const hasDrawback = item.drawback && item.drawback.toLowerCase() !== 'no' && item.drawback !== 'nan' && item.drawback.trim() !== '';
   const hasAdvAuth = item.advAuth && item.advAuth.toLowerCase() === 'yes';
   
@@ -928,8 +807,15 @@ function renderOption1Card(item) {
 }
 
 function buildSchemeCard(schemeName, icon, rateStr, colorClass) {
-  const guide = INCENTIVE_GUIDE[schemeName] || { desc: 'Pending review.', claim: 'Pending review.', bullets: ['Subject to regulatory verification'], link: '#' };
+  const guide = INCENTIVE_GUIDE[schemeName] || { 
+    desc: 'Information pending review.', 
+    claim: 'Information pending review.', 
+    bullets: ['Subject to regulatory verification'], 
+    link: '#' 
+  };
+  
   const bulletHTML = guide.bullets.map(b => `<li>${b}</li>`).join('');
+  
   return `
   <div class="inc-card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -940,89 +826,404 @@ function buildSchemeCard(schemeName, icon, rateStr, colorClass) {
       <tr><td>Full name</td><td>${guide.desc}</td></tr>
       <tr><td>Mechanism</td><td>${guide.claim}</td></tr>
     </table>
-    <ul class="inc-bullets">${bulletHTML}</ul>
+    <ul class="inc-bullets">
+      ${bulletHTML}
+    </ul>
     <a href="${guide.link}" target="_blank" class="inc-link">Verify on official portal ↗</a>
-  </div>`;
+  </div>
+  `;
 }
 
 // ==========================================
-// 5. EXISTING DASHBOARD ENGINE
+// 5. FTA EXPLORER LOGIC
 // ==========================================
-const DEADLINES = [
-  { t: 'Brazil SISCOMEX legacy sunset', d: 'Sep 2026', c: '#dc2626' },
-  { t: 'EU EV tariffs review window', d: 'Jul 2026', c: '#d97706' },
-  { t: 'UK–India CETA launch', d: '15 Jul 2026', c: '#1e40af' },
-  { t: 'Singapore API v3 go-live', d: 'Q3 2026', c: '#059669' },
-];
+window.switchFTAPact = function(pactCode) {
+  const area = document.getElementById('fta-content-area');
+  const dirSwitcher = document.getElementById('dir-switcher-wrap');
 
-const COUNTRIES = {
-  IN: { flag: '🇮🇳', name: 'India', region: 'South Asia', cx: 74, ftas: [['SAFTA', 'active'], ['India–UAE CEPA', 'active'], ['India–Australia ECTA', 'active'], ['India–EFTA TEPA', 'active'], ['India–UK CETA', 'active']], exp: [['Engineering goods', '$109B'], ['Petroleum products', '$84B']], imp: [['Crude oil', '$135B']] },
-  CN: { flag: '🇨🇳', name: 'China', region: 'East Asia', cx: 70, ftas: [['RCEP', 'active']], exp: [['Electronics', '$950B']], imp: [['Semiconductors', '$390B']] },
-  US: { flag: '🇺🇸', name: 'United States', region: 'North America', cx: 58, ftas: [['USMCA', 'active']], exp: [['Petroleum & LNG', '$230B']], imp: [['Consumer electronics', '$390B']] },
-  DE: { flag: '🇩🇪', name: 'Germany', region: 'Europe', cx: 36, ftas: [['EU Single Market', 'active']], exp: [['Vehicles & parts', '$270B']], imp: [['Vehicles', '$90B']] },
-  AE: { flag: '🇦🇪', name: 'United Arab Emirates', region: 'Middle East', cx: 22, ftas: [['GCC Customs Union', 'active'], ['UAE–India CEPA', 'active']], exp: [['Crude oil', '$110B']], imp: [['Gold', '$45B']] },
-  GB: { flag: '🇬🇧', name: 'United Kingdom', region: 'Europe', cx: 48, ftas: [['UK–EU TCA', 'active'], ['UK–India CETA', 'active']], exp: [['Machinery', '$75B']], imp: [['Precious metals', '$85B']] }
-};
+  if (pactCode === 'IND-UK') {
+    dirSwitcher.style.display = 'flex';
+    area.innerHTML = `
+      <div class="fta-kpi-grid">
+        <div class="fta-kpi-card">
+          <div class="fta-kpi-lbl">Agreement Status</div>
+          <div class="fta-kpi-val data-font" style="color:var(--accent)">In Force</div>
+          <div class="fta-kpi-sub">Since 15 July 2026</div>
+        </div>
+        <div class="fta-kpi-card">
+          <div class="fta-kpi-lbl">Duty-Free Line Coverage</div>
+          <div class="fta-kpi-val data-font" style="color:var(--green)">99.0%</div>
+          <div class="fta-kpi-sub">Zero duty on core export categories</div>
+        </div>
+        <div class="fta-kpi-card">
+          <div class="fta-kpi-lbl">Bilateral Trade Target</div>
+          <div class="fta-kpi-val data-font">₹2.5 Lakh Cr</div>
+          <div class="fta-kpi-sub">Projected volume expansion by 2030</div>
+        </div>
+        <div class="fta-kpi-card">
+          <div class="fta-kpi-lbl">Service &amp; Mobility</div>
+          <div class="fta-kpi-val data-font">5 Years</div>
+          <div class="fta-kpi-sub">Dual Social Security tax exemption (DCC)</div>
+        </div>
+      </div>
 
+      <div class="calc-card">
+        <div class="calc-header">
+          <span>🧮 CETA Duty Savings Calculator</span>
+          <span style="font-size:12px; font-weight:500; background:#334155; padding:3px 8px; border-radius:4px; color:#93c5fd;" id="calc-dir-tag">India → UK Corridor</span>
+        </div>
+        <div class="calc-form">
+          <div class="calc-field">
+            <label>Select Product Category</label>
+            <select id="calc-category-select" onchange="window.recalculateDuty()">
+              <option value="" disabled selected>Choose from the list</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label>Shipment Value (in Rupees ₹)</label>
+            <input type="number" id="calc-shipment-val" value="" placeholder="Please enter the value" oninput="window.recalculateDuty()">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div class="calc-out-item">
+            <div class="calc-out-lbl">Pre-FTA Duty Burden</div>
+            <div class="calc-out-val neutral data-font" id="calc-pre-tax">NIL</div>
+          </div>
+          <div class="calc-out-item">
+            <div class="calc-out-lbl">Post-FTA Duty Burden</div>
+            <div class="calc-out-val neutral data-font" id="calc-post-tax">NIL</div>
+          </div>
+          <div class="calc-out-item" style="border-left: 1px solid #334155; padding-left: 20px;">
+            <div class="calc-out-lbl">Direct Tariff Savings</div>
+            <div class="calc-out-val data-font" id="calc-savings">NIL</div>
+          </div>
+        </div>
+   <div style="font-size: 11px; color: #64748b; margin-top: 16px; text-align: center; border-top: 1px solid #334155; padding-top: 12px; line-height: 1.5;">
+  *<strong>Disclaimer:</strong> This calculator provides an estimate of direct Basic Customs Duty (BCD) reductions based on the entered value. It does not account for cascading taxes (such as SWS, Indian IGST, or UK Destination VAT), freight and insurance valuations (CIF vs. FOB), or specific Tariff Rate Quotas (TRQs). Please consult your customs broker for exact landed cost assessments.
+   </div>
+</div>
+
+      <div class="matrix-sec">
+        <div class="sec-hdr">
+          <span>📊 Tariff Elimination Matrix (Pre- vs Post-FTA)</span>
+          <span class="micro-label" style="font-size:11px; color:var(--text3);" id="matrix-count-tag">Showing live categories</span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="fta-table">
+            <thead>
+              <tr>
+                <th>Product Category</th>
+                <th>Pre-FTA Duty</th>
+                <th>Post-FTA Duty</th>
+                <th>Sector Impact &amp; Operational Detail</th>
+              </tr>
+            </thead>
+            <tbody id="fta-matrix-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stake-grid">
+        <div class="stake-card">
+          <div class="stake-hdr">📦 Exporters Impact</div>
+          <ul class="stake-list">
+            <li>0% import duty across 99% of tariff lines on arrival.</li>
+            <li>Levels playing field against Vietnam and Bangladesh in European markets.</li>
+            <li>Dual tax relief for IT/technical personnel deployed in the UK.</li>
+          </ul>
+        </div>
+        <div class="stake-card">
+          <div class="stake-hdr">📥 Importers Impact</div>
+          <ul class="stake-list">
+            <li>Immediate reduction in landed cost for raw materials &amp; components.</li>
+            <li>Duty-free access to high-precision British manufacturing machinery.</li>
+            <li>Strict origin trace protections preventing third-party dumping.</li>
+          </ul>
+        </div>
+        <div class="stake-card">
+          <div class="stake-hdr">🚚 Logistics Carriers</div>
+          <ul class="stake-list">
+            <li>Expected surge in air cargo utilization- 99% of Indian tariff lines now enter the UK duty-free and 90% of UK lines are reduced for India.</li>
+            <li>Standardized digital manifest filing across ICEGATE and UK CDS systems.</li>
+            <li>Pre-listed facility recognition for select agri-exports (basmati rice, grapes, mangoes, seafood, buffalo meat) removes batch-by-batch inspection — faster perishable/cold-chain movement..</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="dynamic-roadmap-container" style="margin-bottom:20px;"></div>
+      `;
+      
+    window.renderFTATableAndCalc();
+  } else {
+    dirSwitcher.style.display = 'none';
+    area.innerHTML = `
+      <div class="wip-box">
+        <div class="wip-icon">🚧</div>
+        <div class="wip-title">Agreement Analysis: WIP</div>
+        <div class="wip-sub">The tariff elimination matrix, calculator parameters, and logistics roadmap for this trade agreement are currently under active development and data verification. Check back shortly!</div>
+      </div>`;
+  }
+}
+
+window.switchDirection = function(dir) {
+  activeDirection = dir;
+  document.getElementById('dir-in-uk').classList.toggle('active', dir === 'IN_UK');
+  document.getElementById('dir-uk-in').classList.toggle('active', dir === 'UK_IN');
+  const tag = document.getElementById('calc-dir-tag');
+  if(tag) tag.textContent = dir === 'IN_UK' ? 'India → UK Corridor' : 'UK → India Corridor';
+  window.renderFTATableAndCalc();
+}
+
+window.renderFTATableAndCalc = function() {
+  const currentDataset = activeDirection === 'IN_UK' ? FTA_IN_UK : FTA_UK_IN;
+  const tbody = document.getElementById('fta-matrix-body');
+  const select = document.getElementById('calc-category-select');
+  const roadmapContainer = document.getElementById('dynamic-roadmap-container');
+  
+  if (roadmapContainer) {
+    roadmapContainer.innerHTML = activeDirection === 'IN_UK' ? exporterRoadmapHTML : importerRoadmapHTML;
+  }
+
+  if (!tbody) return;
+
+  if (!currentDataset || currentDataset.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" class="empty">No live tariff rows loaded. Ensure the tab name matches "INDIA->UK" or "UK->INDIA" in Google Sheets.</td></tr>`;
+    return;
+  }
+
+  // Render Matrix Table Rows 
+  tbody.innerHTML = currentDataset.map(item => {
+    let postText = item.postDuty && item.postDuty.trim() !== '' ? item.postDuty : (item.postNum !== undefined ? item.postNum + '%' : '0%');
+    let badgeClass = 'badge-zero'; 
+    return `
+      <tr>
+        <td style="font-weight:700;">${item.category}</td>
+        <td><span class="data-font">${item.preDuty || 'N/A'}</span></td>
+        <td><span class="${badgeClass}">${postText}</span></td>
+        <td style="color:var(--text2); font-size:13px;">${item.impact}</td>
+      </tr>`;
+  }).join('');
+
+  const countTag = document.getElementById('matrix-count-tag');
+  if(countTag) countTag.textContent = `${currentDataset.length} Active Categories`;
+
+  // Populate Dropdown for Calculator 
+  if(select) {
+    let optionsHTML = `<option value="" disabled selected>Choose from the list</option>`;
+    optionsHTML += currentDataset.map((item, idx) => `<option value="${idx}">${item.category}</option>`).join('');
+    select.innerHTML = optionsHTML;
+  }
+
+  window.recalculateDuty();
+}
+
+window.recalculateDuty = function() {
+  const currentDataset = activeDirection === 'IN_UK' ? FTA_IN_UK : FTA_UK_IN;
+  const select = document.getElementById('calc-category-select');
+  const input = document.getElementById('calc-shipment-val');
+  
+  const preEl = document.getElementById('calc-pre-tax');
+  const postEl = document.getElementById('calc-post-tax');
+  const saveEl = document.getElementById('calc-savings');
+
+  if (!select || !input || !currentDataset.length) return;
+
+  const selectedVal = select.value;
+  const rawShipmentVal = input.value;
+
+  if (selectedVal === "" || selectedVal === null || selectedVal === undefined || rawShipmentVal === "" || rawShipmentVal === null || rawShipmentVal === undefined) {
+    if(preEl) preEl.textContent = 'NIL';
+    if(postEl) postEl.textContent = 'NIL';
+    if(saveEl) saveEl.textContent = 'NIL';
+    return;
+  }
+
+  const shipmentVal = parseFloat(rawShipmentVal);
+  if (isNaN(shipmentVal) || shipmentVal <= 0) {
+    if(preEl) preEl.textContent = 'NIL';
+    if(postEl) postEl.textContent = 'NIL';
+    if(saveEl) saveEl.textContent = 'NIL';
+    return;
+  }
+
+  const selectedIdx = parseInt(selectedVal);
+  const item = currentDataset[selectedIdx];
+  if (!item) {
+    if(preEl) preEl.textContent = 'NIL';
+    if(postEl) postEl.textContent = 'NIL';
+    if(saveEl) saveEl.textContent = 'NIL';
+    return;
+  }
+
+  const preDutyPct = item.preNum || 0;
+  const postDutyPct = item.postNum || 0;
+
+  const preDutyTax = shipmentVal * (preDutyPct / 100);
+  const postDutyTax = shipmentVal * (postDutyPct / 100);
+  const directSavings = preDutyTax - postDutyTax;
+
+  const formatINR = num => '₹' + Math.round(num).toLocaleString('en-IN');
+
+  if(preEl) preEl.textContent = formatINR(preDutyTax);
+  if(postEl) postEl.textContent = formatINR(postDutyTax);
+  if(saveEl) saveEl.textContent = formatINR(directSavings);
+}
+
+// ==========================================
+// 6. EXISTING DASHBOARD ENGINE
+// ==========================================
 function safeRenderDashboard() {
   const dateEl = document.getElementById('tr-date');
   if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+
   const deadlinesEl = document.getElementById('deadlines');
   if (deadlinesEl) deadlinesEl.innerHTML = DEADLINES.map(d => `<div class="dl-row"><span class="dl-txt">${d.t}</span><span class="dl-date data-font" style="color:${d.c}">${d.d}</span></div>`).join('');
+
   window.renderFeed();
   window.renderCGrid();
 }
 
 window.renderSidePanels = function() {
   const regCount = {};
-  FEED.forEach(x => { if(x.region && x.region.trim() !== '' && x.region.trim() !== '#') regCount[x.region.trim()] = (regCount[x.region.trim()] || 0) + 1; });
-  const colors = ['#1e40af', '#059669', '#d97706', '#0d9488', '#db2777'];
-  const dynamicRegions = Object.keys(regCount).map(r => ({ r, n: regCount[r] })).sort((a, b) => b.n - a.n).slice(0, 5).map((r, i) => ({ ...r, c: colors[i % colors.length] }));
+  FEED.forEach(x => {
+    if(x.region && x.region.trim() !== '' && x.region.trim() !== '#') {
+      regCount[x.region.trim()] = (regCount[x.region.trim()] || 0) + 1;
+    }
+  });
+  
+  const colors = ['#1e40af', '#059669', '#d97706', '#0d9488', '#db2777', '#dc2626'];
+  const dynamicRegions = Object.keys(regCount)
+    .map(r => ({ r, n: regCount[r] }))
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 6)
+    .map((r, i) => ({ ...r, c: colors[i % colors.length] }));
+
   const mx = dynamicRegions.length ? Math.max(...dynamicRegions.map(r => r.n)) : 1;
   const heatEl = document.getElementById('heat');
-  if (heatEl) heatEl.innerHTML = dynamicRegions.length ? dynamicRegions.map(r => `<div class="heat-r"><span class="heat-lbl">${r.r}</span><div class="heat-trk"><div class="heat-bar" style="width:${Math.round(r.n / mx * 100)}%;background:${r.c}"></div></div><span class="heat-n data-font">${r.n}</span></div>`).join('') : '<div class="empty">No regional activity.</div>';
+  if (heatEl) {
+    heatEl.innerHTML = dynamicRegions.length 
+      ? dynamicRegions.map(r => `<div class="heat-r"><span class="heat-lbl">${r.r}</span><div class="heat-trk"><div class="heat-bar" style="width:${Math.round(r.n / mx * 100)}%;background:${r.c}"></div></div><span class="heat-n data-font">${r.n}</span></div>`).join('') 
+      : '<div class="empty" style="padding:10px; font-size:12px;">No regional activity.</div>';
+  }
 
   const liveAlerts = FEED.filter(x => x.type === 'alerts' || x.impact === 'high').slice(0, 5);
   const impAlertsEl = document.getElementById('imp-alerts');
-  if (impAlertsEl) impAlertsEl.innerHTML = liveAlerts.length ? liveAlerts.map(a => `<div class="mini-i"><span class="mini-dot" style="background:${a.impact === 'high' ? '#dc2626' : '#d97706'}"></span><span class="mini-txt">${a.title}</span></div>`).join('') : '<div class="empty">No active alerts.</div>';
+  if (impAlertsEl) {
+    impAlertsEl.innerHTML = liveAlerts.length 
+      ? liveAlerts.map(a => {
+          let c = a.impact === 'high' ? '#dc2626' : a.impact === 'medium' ? '#d97706' : '#059669';
+          let regionLabel = a.region && a.region !== '#' ? `[${a.region}] ` : '';
+          return `<div class="mini-i"><span class="mini-dot" style="background:${c}"></span><span class="mini-txt"><strong style="color:var(--text);">${regionLabel}</strong>${a.title}</span></div>`;
+        }).join('') 
+      : '<div class="empty" style="padding:10px; font-size:12px;">No active regional alerts.</div>';
+  }
 }
 
 let curF = 'all', curQ = '';
 window.renderFeed = function() {
   const el = document.getElementById('feed');
-  if (!el || !FEED.length) return;
+  if (!el) return;
+  
+  if (!FEED || !FEED.length) { 
+    el.innerHTML = '<div class="empty">Waiting for live data...</div>'; 
+    return; 
+  }
+  
   const vis = FEED.filter(x => {
     const itemType = x.type ? String(x.type).toLowerCase().trim() : '';
-    const searchMatch = !curQ || x.title.toLowerCase().includes(curQ) || x.desc.toLowerCase().includes(curQ);
+    const searchMatch = !curQ || 
+                        x.title.toLowerCase().includes(curQ) || 
+                        x.countries.toLowerCase().includes(curQ) || 
+                        x.desc.toLowerCase().includes(curQ) || 
+                        x.region.toLowerCase().includes(curQ);
+                        
     return (curF === 'all' || itemType === curF) && searchMatch;
   });
-  if (!vis.length) { el.innerHTML = '<div class="empty">No results match.</div>'; return; }
+
+  if (!vis.length) { el.innerHTML = '<div class="empty">No results match this filter.</div>'; return; }
+  
   el.innerHTML = vis.map(x => `<div class="fi ${x.type}">
-    <div class="fi-top"><div class="fi-tags"><span class="tg ${x.type}">${x.type.toUpperCase()}</span><span class="tg reg">${x.region}</span></div><span class="fi-time data-font">${x.time}</span></div>
-    <div class="fi-title">${x.title}</div><div class="fi-desc">${x.desc}</div>
-    <div class="fi-foot"><span class="imp ${x.impact}">IMPACT: ${x.impact.toUpperCase()}</span><span>${x.countries}</span></div>
+    <div class="fi-top">
+      <div class="fi-tags"><span class="tg ${x.type} micro-label">${x.type.replace('_',' ').toUpperCase()}</span><span class="tg reg micro-label">${x.region}</span></div>
+      <span class="fi-time data-font">${x.time}</span>
+    </div>
+    <div class="fi-title">${x.title}</div>
+    <div class="fi-desc">${x.desc}</div>
+    <div class="fi-foot">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <span class="imp ${x.impact} micro-label">IMPACT: ${x.impact.toUpperCase()}</span>
+        <span class="fi-ctry">${x.countries}</span>
+      </div>
+      ${x.url && x.url !== '#' ? `<a href="${x.url}" target="_blank" style="font-size:12px; color:var(--accent); text-decoration:none; font-weight:700;">Read Source ↗</a>` : ''}
+    </div>
   </div>`).join('');
 }
 
-window.setF = function(f, el) { curF = f; document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('active')); el.classList.add('active'); window.renderFeed(); }
+window.setF = function(f, el) {
+  curF = f;
+  document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('active', 'g', 'a', 'r', 'p'));
+  el.classList.add('active');
+  if (f === 'fta') el.classList.add('g');
+  if (f === 'tariff') el.classList.add('a');
+  if (f === 'alerts') el.classList.add('r');
+  window.renderFeed();
+}
+
 window.applyQ = function(q) { curQ = q.toLowerCase(); window.renderFeed(); }
 
 const ckeys = Object.keys(COUNTRIES);
 window.renderCGrid = function(q = '') {
   const el = document.getElementById('cgrid');
   if (!el) return;
-  const fl = ckeys.filter(k => COUNTRIES[k].name.toLowerCase().includes(q.toLowerCase()));
-  el.innerHTML = fl.map(k => `<button class="ccard" onclick="window.selC('${k}')"><div class="cflag">${COUNTRIES[k].flag}</div><div class="cname">${COUNTRIES[k].name}</div><div class="creg">${COUNTRIES[k].region}</div></button>`).join('');
+  const fl = ckeys.filter(k => COUNTRIES[k].name.toLowerCase().includes(q.toLowerCase()) || COUNTRIES[k].region.toLowerCase().includes(q.toLowerCase()));
+  if (!fl.length) { el.innerHTML = '<div class="empty">No countries match.</div>'; return; }
+  el.innerHTML = fl.map(k => `<button class="ccard" id="cc-${k}" onclick="window.selC('${k}')"><div class="cflag">${COUNTRIES[k].flag}</div><div class="cname">${COUNTRIES[k].name}</div><div class="creg">${COUNTRIES[k].region}</div></button>`).join('');
 }
 
-window.filterCP = function(q) { window.renderCGrid(q); }
+window.filterCP = function(q) { window.renderCGrid(q); const det = document.getElementById('cdet'); if (det) det.innerHTML = ''; }
 window.cxColor = function(v) { return v >= 75 ? '#dc2626' : v >= 50 ? '#d97706' : '#059669'; }
 
 window.selC = function(k) {
+  document.querySelectorAll('.ccard').forEach(c => c.classList.remove('sel'));
+  const cc = document.getElementById('cc-' + k); if (cc) cc.classList.add('sel');
   const c = COUNTRIES[k];
   const detEl = document.getElementById('cdet');
   if (!detEl) return;
-  detEl.innerHTML = `<div class="cdet"><div class="cdet-top"><span class="cdet-flag">${c.flag}</span><div><div class="cdet-name">${c.name}</div><div class="cdet-meta">${c.region}</div></div></div></div>`;
+  detEl.innerHTML = `<div class="cdet">
+    <div class="cdet-top">
+      <span class="cdet-flag">${c.flag}</span>
+      <div>
+        <div class="cdet-name">${c.name}</div>
+        <div class="cdet-meta">${c.region} &nbsp;|&nbsp; <span class="data-font">${c.ftas.filter(f => f[1] === 'active').length}</span> active FTAs &nbsp;|&nbsp; Customs complexity: <span class="data-font">${c.cx}</span>/100</div>
+      </div>
+    </div>
+    <div class="cdet-body">
+      <div class="cdet-grid">
+        <div class="cs">
+          <div class="cs-ttl micro-label">Top Exports</div>
+          ${c.exp.map(e => `<div class="tr-row"><span class="tr-nm">${e[0]}</span><span class="tr-vl data-font">${e[1]}</span></div>`).join('')}
+        </div>
+        <div class="cs">
+          <div class="cs-ttl micro-label">Top Imports</div>
+          ${c.imp.map(i => `<div class="tr-row"><span class="tr-nm">${i[0]}</span><span class="tr-vl data-font">${i[1]}</span></div>`).join('')}
+        </div>
+        <div class="cs">
+          <div class="cs-ttl micro-label">FTAs &amp; Trade Pacts</div>
+          ${c.ftas.map(f => `<div class="fta-row"><span class="fta-nm">${f[0]}</span><span class="fta-st ${f[1] === 'active' ? 'fta-active' : 'fta-nego'} micro-label">${f[1] === 'active' ? 'IN FORCE' : 'NEGOTIATING'}</span></div>`).join('')}
+          <div class="cx-wrap">
+            <div class="cx-hdr micro-label"><span>Customs complexity</span><span class="data-font" style="color:${window.cxColor(c.cx)}">${c.cx}/100</span></div>
+            <div class="cx-trk"><div class="cx-fill" style="width:${c.cx}%;background:${window.cxColor(c.cx)}"></div></div>
+          </div>
+        </div>
+      </div>
+      ${c.alert ? `<div class="abox ${c.alert.c}">&#9888; ${c.alert.t}</div>` : ''}
+      ${c.warn ? `<div class="abox ${c.warn.c}">&#9670; ${c.warn.t}</div>` : ''}
+    </div>
+  </div>`;
+  setTimeout(() => {
+    const dEl = document.getElementById('cdet');
+    if (dEl) dEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 80);
 }
 
 function loopTryInit() {
